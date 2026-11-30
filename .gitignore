@@ -1,0 +1,15 @@
+﻿originals/
+build-work/
+patched-apks/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+**/decoded/
+**/candidate-*.apk
+**/localized-unsigned.apk
