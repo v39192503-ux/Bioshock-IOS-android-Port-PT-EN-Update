@@ -1,39 +1,33 @@
-# BioShock Port — patch and signing report (2026-11-30)
+# BioShock Port — PT-BR launcher update report (2026-11-30)
 
-## Final result
+## v0.7.15 result
+Both newly provided variants were patched with the existing PT-BR/EN launcher localization and BioShock icon/label. Signed with the same local keystore used for v0.7.14. APKs were statically validated; no Android device runtime test was performed.
 
-All three current variants are localized/brand-patched, rebuilt, signed, aligned, validated, and exactly the original APK size. Original source APKs remain unchanged. No Android device runtime test has yet been performed.
-
-## Final APKs
-
-| Variant | Final file | Size (exact) | Package / code | Version | min/target | ABI |
+| Variant | Final APK | Exact size | Package / code | versionName | min/target | ABI |
 |---|---|---:|---|---|---|---|
-| 0.7.14 ARM64 | BioShock-Port-v0.7.14-64bit-PT-EN.apk | 5,485,239 | com.bioshockport.cloud / 714 | 0.7.14 Port (cloud) | 29 / 34 | arm64-v8a |
-| 0.7.14 ARM32 | BioShock-Port-v0.7.14-32bit-PT-EN.apk | 3,163,210 | com.bioshockport.cloud / 714 | 0.7.14 Port (cloud) | 29 / 34 | armeabi-v7a |
-| 0.7.2 Android 8 | BioShock-Port-v0.7.2-Android8-PT-EN.apk | 2,978,354 | com.bioshockport.cloud / 702 | 0.7.2 Port (cloud) | 26 / 34 | armeabi-v7a |
+| 0.7.15 ARM64 | BioShock-Port-v0.7.15-64bit-PT-EN.apk | 5,485,840 | com.bioshockport.cloud / 715 | 0.7.15 Port (cloud) | 29 / 34 | arm64-v8a |
+| 0.7.15 ARM32 | BioShock-Port-v0.7.15-32bit-PT-EN.apk | 3,164,110 | com.bioshockport.cloud / 715 | 0.7.15 Port (cloud) | 29 / 34 | armeabi-v7a |
 
-## Validation checks passed
+## Validation
+- APK output exact-size matched its original source.
+- Signature verified; zipalign and ZIP integrity passed.
+- Package, versionCode, minSdk, targetSdk and ABI preserved.
+- Label set to BioShock; versionName suffix applied.
+- Launcher icon PNG present; LocaleStrings helper included.
+- Native library SHA-256 hashes matched source APKs.
+- Same signing certificate SHA-256 fingerprint as previous v0.7.14 signed outputs: `9e92788a6fc7391ab83dcb09d9ec36a7e2045c19c7127d135b6914de5b458f9b` (reused existing local keystore).
 
-- Exact byte-size equality to source APK.
-- Signature verification via apksigner.
-- zipalign check.
-- ZIP integrity.
-- Package, versionCode, minSdk, targetSdk and ABI unchanged.
-- Label BioShock and versionName suffix.
-- Launcher PNG icon present.
-- Native library SHA-256 hashes identical to original.
-- LocaleStrings localization helper present in DEX.
+## Source APK hashes
+- v0.7.15 ARM64 source SHA-256: `8349d7db6a1b71950b06bbc817b2be850474deab5815d036eb2073ea708ac2cf`
+- v0.7.15 ARM32 source SHA-256: `37ff20c4f68c30ae816c4f947daf911527973d17e8b52e9a14a2b31ba52a1bf7`
 
-## Localization audit
+## Final APK SHA-256
+- ARM64: `ba7f4fef185319b922edaa477513690d5b8ce5f500a1756e74b2f9fd714dd40f`
+- ARM32: `185b05f6659d01d1443a2956e2f1c71d387b12f8eed411b0f71e417d7f4c2601`
 
-The static audit still lists unmatched literals (179 unique strings for 0.7.14, 129 for 0.7.2). Many are technical identifiers, paths, format names and symbols. Visual review in Android is needed before claiming complete visible UI translation.
+## Credits
+Original port/developer: FrenchFritheFish — https://youtube.com/@frenchfrithefish
 
-## Windows signing fix
+This is an unofficial fork/update with launcher PT-BR translation only. Project Discord: https://discord.com/invite/XbbkNR3Rf
 
-Windows Build-Tools provides apksigner.bat rather than apksigner.exe. The helper scripts now launch the .bat through cmd.exe and resolve it using ANDROID_BUILD_TOOLS. ZIP compression was raised to level 9 to fit the ARM32 0.7.14 output while preserving every entry. No functional files were removed.
-
-The local keystore and DPAPI-encrypted password remain outside Git under the current Windows user's LocalAppData. APK binaries are not committed.
-
-## Runtime testing
-
-Static validation only; not yet installed/launched on a real Android device.
+No game files included. Static checks only; device install/launch testing is still pending.
