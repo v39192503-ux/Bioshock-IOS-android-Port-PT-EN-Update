@@ -96,50 +96,57 @@
       "final_sha256": "86cb8c601c8b6bc65ae16753853b12b0c9f6a131c6f8b8332df98a420a544a88"
     },
     {
-      "id": "v0715-arm64",
-      "source_apk": "BioShock-Port-v0.7.15-64bit.apk",
-      "output_apk": "BioShock-Port-v0.7.15-64bit-PT-EN.apk",
-      "source_size_bytes": 5485840,
+      "id": "v0717-arm32",
+      "source_apk": "BioShock-Port-v0.7.17.apk",
+      "output_apk": "BioShock-Port-v0.7.17-32bit-PT-EN.apk",
+      "source_size_bytes": 3178690,
       "package": "com.bioshockport.cloud",
-      "version_code": 715,
-      "version_name_source": "0.7.15",
-      "version_name_final": "0.7.15 Port (cloud)",
-      "min_sdk": 29,
-      "target_sdk": 34,
-      "abi": "arm64-v8a",
-      "source_sha256": "8349d7db6a1b71950b06bbc817b2be850474deab5815d036eb2073ea708ac2cf",
-      "native_library_sha256": {
-        "lib/arm64-v8a/libSDL2.so": "1a2322a7840f96e002b4d569b4c50f205575f562d23058c2688fa70b0bc17cf2",
-        "lib/arm64-v8a/libc++_shared.so": "69e517e645a6d38f7536d64108d245f5a8208a4a5cd43375b4906f60a60a86c4",
-        "lib/arm64-v8a/libmain.so": "cf4ef4096eeb8313fd9b3b4d83c35bb7be4942a555bce12c50687208b7ef9b1b"
-      },
-      "signed_output_name": "BioShock-Port-v0.7.15-64bit-PT-EN.apk",
-      "final_size_bytes": 5485840,
-      "final_sha256": "ba7f4fef185319b922edaa477513690d5b8ce5f500a1756e74b2f9fd714dd40f",
-      "signing_status": "signed using same existing keystore/certificate; signature verified, aligned, exact source size; static validation passed"
-    },
-    {
-      "id": "v0715-arm32",
-      "source_apk": "BioShock-Port-v0.7.15.apk",
-      "output_apk": "BioShock-Port-v0.7.15-32bit-PT-EN.apk",
-      "source_size_bytes": 3164110,
-      "package": "com.bioshockport.cloud",
-      "version_code": 715,
-      "version_name_source": "0.7.15",
-      "version_name_final": "0.7.15 Port (cloud)",
+      "version_code": 717,
+      "version_name_source": "0.7.17",
+      "version_name_final": "0.7.17 Port (cloud)",
       "min_sdk": 29,
       "target_sdk": 34,
       "abi": "armeabi-v7a",
-      "source_sha256": "37ff20c4f68c30ae816c4f947daf911527973d17e8b52e9a14a2b31ba52a1bf7",
+      "source_sha256": "22f7e1ddecc25de6021d964c794ac8eb9464ca9768273c0882c33d2b75b74765",
       "native_library_sha256": {
-        "lib/armeabi-v7a/libSDL2.so": "fdfbd0049fd1f8d467a3285e75899fe7446ee7b62aeb526e095680de80bb35bb",
+        "lib/armeabi-v7a/libSDL2.so": "fb2ae862533c445b37d38a6af19754251ee7e3c785bc633a8da4b297c6401691",
         "lib/armeabi-v7a/libc++_shared.so": "588ad8b26a2583ef540920a267397ec434dc29be6c0221fa849387c0b3a168bd",
-        "lib/armeabi-v7a/libmain.so": "b01c87d3db3a697c7db45ad241685ae6c6ba37927842976325b1c9e01deb4021"
+        "lib/armeabi-v7a/libmain.so": "f13f6da00b6a3aecaea5baddc7651e65aee8da2565368ab217861203c063966f"
       },
-      "signed_output_name": "BioShock-Port-v0.7.15-32bit-PT-EN.apk",
-      "final_size_bytes": 3164110,
-      "final_sha256": "185b05f6659d01d1443a2956e2f1c71d387b12f8eed411b0f71e417d7f4c2601",
-      "signing_status": "signed using same existing keystore/certificate; signature verified, aligned, exact source size; static validation passed"
+      "patched_unsigned_sha256": "952a36785c3910bdc7301c07a6371b2bb48febd84df01a47ef3caa1af255f463",
+      "patched_unsigned_size_bytes": 3128145,
+      "build_status": "rebuilt, signed and statically validated",
+      "signed_output_name": "BioShock-Port-v0.7.17-32bit-PT-EN.apk",
+      "final_size_bytes": 3178690,
+      "signing_status": "VER40 signing cert matches previous 0.7.15 release; signature verified, aligned, exact source size; native libraries unchanged",
+      "final_sha256": "4fc3a2317455626ede10366c272748fbc015a71d4694145e86dc0988ec0c9a74"
+    },
+    {
+      "id": "v0717-arm64",
+      "source_apk": "BioShock-Port-v0.7.17-64bit.apk",
+      "output_apk": "BioShock-Port-v0.7.17-64bit-PT-EN.apk",
+      "source_size_bytes": 5509135,
+      "package": "com.bioshockport.cloud",
+      "version_code": 717,
+      "version_name_source": "0.7.17",
+      "version_name_final": "0.7.17 Port (cloud)",
+      "min_sdk": 29,
+      "target_sdk": 34,
+      "abi": "arm64-v8a",
+      "source_sha256": "4a1bcffc2abfabcb1f98513f6dd90a6b132eb2682439439a6371120349337a39",
+      "native_library_sha256": {
+        "lib/arm64-v8a/libSDL2.so": "aec536f4abe458c6f74fb09858305a2daad8dacbd57f1b8eef85489f8d03297e",
+        "lib/arm64-v8a/libc++_shared.so": "69e517e645a6d38f7536d64108d245f5a8208a4a5cd43375b4906f60a60a86c4",
+        "lib/arm64-v8a/libmain.so": "9cc2cf00d6987181d226c2ed82ba60e767e96031747b25de1f50888e37595d44"
+      },
+      "patched_unsigned_sha256": "344da807646031986045fb057ac6eb11804b76e6e5bd8f5bf5bdba5d65144bce",
+      "patched_unsigned_size_bytes": 4203342,
+      "build_status": "rebuilt, signed and statically validated",
+      "signed_output_name": "BioShock-Port-v0.7.17-64bit-PT-EN.apk",
+      "final_size_bytes": 5509135,
+      "signing_status": "VER40 signing cert matches previous 0.7.15 release; signature verified, aligned, exact source size; native libraries unchanged",
+      "final_sha256": "af032aa29daf1d38bc75f827bf87557c1e49ff3dac54424ab1a43bd15e6bff9b"
     }
-  ]
+  ],
+  "latest_release": "v0.7.17"
 }

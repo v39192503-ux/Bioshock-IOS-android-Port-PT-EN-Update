@@ -1,14 +1,14 @@
-﻿# BioShock iOS/Android Port — PT-EN Update
+# BioShock iOS/Android Port — PT-EN Update
 
 **Unofficial fork/update:** this project adds Brazilian Portuguese (PT-BR) localization to the port's launcher/UI. The original port and underlying work belong to **FrenchFritheFish**.
 
-## Latest APK release — v0.7.15
+## Latest APK release — v0.7.17
 
 See [GitHub Releases](../../releases) for the latest signed APKs:
-- **ARM64 (64-bit), Android 10+** — BioShock Port v0.7.15
-- **ARM32 (32-bit), Android 10+** — BioShock Port v0.7.15
+- **ARM64 (64-bit), Android 10+** — BioShock Port v0.7.17
+- **ARM32 (32-bit), Android 10+** — BioShock Port v0.7.17
 
-The previous release retains the Android 8 (ARM32) v0.7.2 build and v0.7.14 variants in its release assets.
+Previous release history retains v0.7.15, v0.7.14, and Android 8 (ARM32) v0.7.2 assets.
 
 ## Installation tutorial
 

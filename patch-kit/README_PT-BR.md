@@ -12,15 +12,23 @@ Este kit contém scripts de patch e o glossário pt-BR para a interface do launc
 - Ícone: PNG 192×192, recorte central de 3% em cada borda.
 - Valores gráficos internos fit, stretch, zoom e off são preservados.
 
-## Variantes atuais
+## Variantes atuais (latest 0.7.17)
 
 | Fonte | versionCode | Android mínimo | Target | ABI | Tamanho original |
 |---|---:|---:|---:|---|---:|
+| 0.7.17 ARM64 | 717 | 29 | 34 | arm64-v8a | 5.509.135 bytes |
+| 0.7.17 ARM32 | 717 | 29 | 34 | armeabi-v7a | 3.178.690 bytes |
 | 0.7.14 ARM64 | 714 | 29 | 34 | arm64-v8a | 5.485.239 bytes |
 | 0.7.14 ARM32 | 714 | 29 | 34 | armeabi-v7a | 3.163.210 bytes |
 | 0.7.2 Android 8 ARM32 | 702 | 26 | 34 | armeabi-v7a | 2.978.354 bytes |
 
-Todas usam o pacote com.bioshockport.cloud; somente uma variante pode ser instalada por vez.
+As variantes 0.7.17 usam o pacote com.bioshockport.cloud; builds anteriores permanecem preservados.
+
+## Correções da atualização 0.7.17
+
+- 260 strings do glossário encontradas e localizadas em cada variante.
+- Assinatura mantida com a chave VER40 já usada no release 0.7.15 (SHA-256 do certificado: 9e92788a6fc7391ab83dcb09d9ec36a7e2045c19c7127d135b6914de5b458f9b).
+- Bibliotecas nativas preservadas; tamanhos finais iguais aos APKs upstream.
 
 ## Estado de build e validação
 
