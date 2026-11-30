@@ -1,23 +1,16 @@
 ﻿# BioShock Port — PT-BR/EN patch workspace
 
-Private working repository for UI localization/branding patch tooling and static validation.
+Private repository for localization/branding patch tooling and static build reports.
 
 ## Targets
+- BioShock Port v0.7.14 ARM64 (Android 10+)
+- BioShock Port v0.7.14 ARM32 (Android 10+)
+- BioShock Port v0.7.2 ARM32 Android 8
 
-- 0.7.14 ARM64
-- 0.7.14 ARM32
-- 0.7.2 Android 8 ARM32
+## Status
+All three variants were rebuilt unsigned with the Portuguese-Brazilian UI helper and branding. Static checks passed: metadata and ABI unchanged, native library hashes unchanged, ZIP integrity, helper and icon present. Signing, exact-size signed padding, and Android runtime testing are pending. The final untranslated-string audit remains, so full visual localization is not yet claimed.
 
-Localization rule: Android language pt uses Brazilian Portuguese; all other languages retain English. Branding target is launcher label BioShock and the supplied icon.
+## Privacy / contents
+This is a private repository. It contains patch scripts, glossary, profiles and build report only. Original APKs, generated APKs, native libraries, proprietary game data, signing keys and passwords are excluded.
 
-## Audit / status
-
-- All three current variants share package com.bioshockport.cloud; only one variant can be installed at once.
-- Existing patch-kit originally targeted older 0.6.x APKs. The current variants were statically decoded and audited; 0.7.14 contains additional UI literals, so the glossary was expanded with candidate UI translations.
-- Rebuild/signing is pending tools and compatibility verification. No APK has been patched, signed, installed or distributed yet.
-
-## Local workspace
-
-The local originals/ directory holds pristine copies; build-work/ contains intermediate files; patched-apks/ is for final outputs. These folders are excluded from Git.
-
-No APKs, native libraries, or proprietary game content are committed. See patch-kit/README_PT-BR.md for tooling and validation details; the old profiles must be replaced with metadata from the current source APKs before final builds.
+See BUILD_REPORT.md and patch-kit/README_PT-BR.md.

@@ -18,61 +18,79 @@
   },
   "variants": [
     {
-      "id": "candidate1",
-      "source_apk": "candidate1.apk",
-      "source_drive": "https://drive.google.com/file/d/1qecKBJQQKY5oYKGPs1mR6FrO8rPNEDBU/view?usp=drivesdk",
-      "output_apk": "BioShock-Port-v0.6.5-64bit-PT-EN.apk",
-      "source_size_bytes": 4429575,
+      "id": "v0714-arm64",
+      "source_apk": "BioShock-Port-v0.7.14-64bit.apk",
+      "output_apk": "BioShock-Port-v0.7.14-64bit-PT-EN-unsigned.apk",
+      "source_size_bytes": 5485239,
       "package": "com.bioshockport.cloud",
-      "version_code": 605,
-      "version_name_source": "0.6.5",
-      "version_name_final": "0.6.5 Port (cloud)",
+      "version_code": 714,
+      "version_name_source": "0.7.14",
+      "version_name_final": "0.7.14 Port (cloud)",
       "min_sdk": 29,
       "target_sdk": 34,
       "abi": "arm64-v8a",
+      "source_sha256": "786b424896fb86cc7da5910005a66acd6e65d3374891037b582f6018dcff0fc6",
       "native_library_sha256": {
-        "lib/arm64-v8a/libSDL2.so": "b8344fcd563dbe22552d9270be6eac84f1b3aa69c6ccffa1156ba40879466aa2",
+        "lib/arm64-v8a/libSDL2.so": "ca757e5d48af39dfe3cffe98555b8cf754c52ab1ae67d8abd5ebe498311b00af",
         "lib/arm64-v8a/libc++_shared.so": "69e517e645a6d38f7536d64108d245f5a8208a4a5cd43375b4906f60a60a86c4",
-        "lib/arm64-v8a/libmain.so": "101fdad3b79b11efc2e41141e0fa59ffafec5347c71d3a7237b78387317c49dc"
-      }
+        "lib/arm64-v8a/libmain.so": "c6f1c2c7c7f74c827f13f88d9cdcef34d617cb12587ec27fcf3ad39cda89eaef"
+      },
+      "patched_unsigned_size_bytes": 4188178,
+      "patched_unsigned_sha256": "2eec6c5563fb5503a4d9d6b1b2fe26e5e228d9eb3f7d696be8bfd8ecbad859e4",
+      "build_status": "rebuilt and statically validated; unsigned",
+      "signed_output_name": "BioShock-Port-v0.7.14-64bit-PT-EN.apk",
+      "final_size_bytes": 5485239,
+      "signing_status": "pending"
     },
     {
-      "id": "candidate2",
-      "source_apk": "candidate2.apk",
-      "source_drive": "https://drive.google.com/file/d/1Q-C3568-kLhY3ed-_20diEHIrydS2KEY/view?usp=drivesdk",
-      "output_apk": "BioShock-Port-v0.6.7-Android8-32bit-PT-EN.apk",
-      "source_size_bytes": 3016380,
+      "id": "v0714-arm32",
+      "source_apk": "BioShock-Port-v0.7.14.apk",
+      "output_apk": "BioShock-Port-v0.7.14-32bit-PT-EN-unsigned.apk",
+      "source_size_bytes": 3163210,
       "package": "com.bioshockport.cloud",
-      "version_code": 607,
-      "version_name_source": "0.6.7",
-      "version_name_final": "0.6.7 Port (cloud)",
-      "min_sdk": 26,
-      "target_sdk": 34,
-      "abi": "armeabi-v7a",
-      "native_library_sha256": {
-        "lib/armeabi-v7a/libSDL2.so": "0fe9eb0557dfdc8cc0cf50a4eb061947b0169d0c35695716cf89f3e8f69e1548",
-        "lib/armeabi-v7a/libc++_shared.so": "588ad8b26a2583ef540920a267397ec434dc29be6c0221fa849387c0b3a168bd",
-        "lib/armeabi-v7a/libmain.so": "f0dbd1901bcfd4f43b242ff87bc64dec33882dad6d93053b05dce2bbcc12fba3"
-      }
-    },
-    {
-      "id": "candidate3",
-      "source_apk": "candidate3.apk",
-      "source_drive": "https://drive.google.com/file/d/1zJTZlGbh0rfxw4QAU4Lddvo0LdbBFhsL/view?usp=drivesdk",
-      "output_apk": "BioShock-Port-v0.6.5-32bit-PT-EN.apk",
-      "source_size_bytes": 2198711,
-      "package": "com.bioshockport.cloud",
-      "version_code": 605,
-      "version_name_source": "0.6.5",
-      "version_name_final": "0.6.5 Port (cloud)",
+      "version_code": 714,
+      "version_name_source": "0.7.14",
+      "version_name_final": "0.7.14 Port (cloud)",
       "min_sdk": 29,
       "target_sdk": 34,
       "abi": "armeabi-v7a",
+      "source_sha256": "a5b4106e942c3425550c5f6fcc660c5765fb980a8fcd42d0944e612ee6cfeeb2",
       "native_library_sha256": {
-        "lib/armeabi-v7a/libSDL2.so": "9a7202bde712b961cc13fa035d7f67174e3a93583fb6999dbf3b348d04e06058",
+        "lib/armeabi-v7a/libSDL2.so": "1f0e48c541dadc42653ee94056630361618a7b84f2d9b7d90843ff2d7126bb74",
         "lib/armeabi-v7a/libc++_shared.so": "588ad8b26a2583ef540920a267397ec434dc29be6c0221fa849387c0b3a168bd",
-        "lib/armeabi-v7a/libmain.so": "61fcbfacf3ad9bf353ec7bef7afbea4cc993ada9495ebc698cc52e8d3f37c930"
-      }
+        "lib/armeabi-v7a/libmain.so": "1d9bf540032da62e1c226686465f8ed5728a563a70e3d734584bff09ef84646b"
+      },
+      "patched_unsigned_size_bytes": 3114096,
+      "patched_unsigned_sha256": "26bab071b00caac6719db588287fc79eca726cfaf07bc958ae5d325004038eab",
+      "build_status": "rebuilt and statically validated; unsigned",
+      "signed_output_name": "BioShock-Port-v0.7.14-32bit-PT-EN.apk",
+      "final_size_bytes": 3163210,
+      "signing_status": "pending"
+    },
+    {
+      "id": "v072-android8-arm32",
+      "source_apk": "BioShock-Port-cloud-v0.7.2-android8.apk",
+      "output_apk": "BioShock-Port-v0.7.2-Android8-PT-EN-unsigned.apk",
+      "source_size_bytes": 2978354,
+      "package": "com.bioshockport.cloud",
+      "version_code": 702,
+      "version_name_source": "0.7.2",
+      "version_name_final": "0.7.2 Port (cloud)",
+      "min_sdk": 26,
+      "target_sdk": 34,
+      "abi": "armeabi-v7a",
+      "source_sha256": "0b3e37a13abf9402a3c6fc0d5b512856b89aecb51b1e4392058514748609509c",
+      "native_library_sha256": {
+        "lib/armeabi-v7a/libSDL2.so": "b7de163ace78340efb55f199e3e67358346d19f696c2a1e7136f4cada5d19ca9",
+        "lib/armeabi-v7a/libc++_shared.so": "588ad8b26a2583ef540920a267397ec434dc29be6c0221fa849387c0b3a168bd",
+        "lib/armeabi-v7a/libmain.so": "720981e8c23f765d7cacea1c3c4f2af79f5409cd433f125b9b95fd28e970e131"
+      },
+      "patched_unsigned_size_bytes": 2919521,
+      "patched_unsigned_sha256": "11e9820cbeb5b2c527cb3723022f4a6435217ec93f52068428ff876cf2995894",
+      "build_status": "rebuilt and statically validated; unsigned",
+      "signed_output_name": "BioShock-Port-v0.7.2-Android8-PT-EN.apk",
+      "final_size_bytes": 2978354,
+      "signing_status": "pending"
     }
   ]
 }

@@ -263,5 +263,8 @@
   "Weapon": "Arma",
   "X (reload)": "X (recarregar)",
   "Xbox 360 — Y jumps, clicking the left stick crouches": "Xbox 360 — Y pula, clicar no analógico esquerdo agacha",
-  "Y (crouch)": "Y (agachar)"
+  "Y (crouch)": "Y (agachar)",
+  "A (interact)": "A (interagir)",
+  "B (first aid)": "B (primeiros socorros)",
+  "AMMO": "MUNIÇÃO"
 }
