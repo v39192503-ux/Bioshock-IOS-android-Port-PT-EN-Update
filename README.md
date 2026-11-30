@@ -1,16 +1,20 @@
-﻿# BioShock Port — PT-BR/EN patch workspace
+﻿# Bioshock IOS android-Port-PT-EN-Update
 
-Private repository for localization/branding patch tooling and static validation reports.
+**Unofficial fork/update:** this project is only a fork with **Brazilian Portuguese (PT-BR) translation in the launcher**. The original game/port and all underlying work belong to their original developer.
 
-## Targets
-- BioShock Port v0.7.14 ARM64 (Android 10+)
-- BioShock Port v0.7.14 ARM32 (Android 10+)
-- BioShock Port v0.7.2 ARM32 Android 8
+## APK Releases
+Download the APK matching your device:
+- **ARM64 (64-bit), Android 10+** — BioShock Port v0.7.14
+- **ARM32 (32-bit), Android 10+** — BioShock Port v0.7.14
+- **ARM32, Android 8+** — BioShock Port v0.7.2
 
-## Status
-All three variants are now signed, aligned, statically validated, and exactly match their original APK byte sizes. Metadata and ABI remain unchanged; native-library hashes match originals. No real-device runtime test has been performed yet. Localization audit contains technical/unmapped strings requiring visual review.
+See [Releases](../../releases) for signed APK files.
 
-## Privacy
-This private repository contains patch scripts, glossary, profiles and build report only. Original APKs, generated APK binaries, native libraries, game files, signing keys and passwords are excluded.
+## Credits — original developer
+All credit for the original BioShock iOS/Android port and its underlying work goes to **FrenchFritheFish**:
+- YouTube: https://youtube.com/@frenchfrithefish
 
-See BUILD_REPORT.md and patch-kit/README_PT-BR.md.
+This repository is an unofficial fork/update and does not claim ownership of the original port or game content. Our contribution here is PT-BR launcher translation/patching and release packaging.
+
+## Note
+Use your own legally obtained game files where required. No game data or original APKs are included in this repository.
