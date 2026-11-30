@@ -40,7 +40,8 @@
       "build_status": "rebuilt and statically validated; unsigned",
       "signed_output_name": "BioShock-Port-v0.7.14-64bit-PT-EN.apk",
       "final_size_bytes": 5485239,
-      "signing_status": "pending; signing execution blocked by client security guard"
+      "signing_status": "signed, signature verified, aligned, exact source size; static validation passed",
+      "final_sha256": "9a9fa84434f533f296dac62d57cd086c4077934d4ff22d6e1a5ec78d3d095752"
     },
     {
       "id": "v0714-arm32",
@@ -65,7 +66,8 @@
       "build_status": "rebuilt and statically validated; unsigned",
       "signed_output_name": "BioShock-Port-v0.7.14-32bit-PT-EN.apk",
       "final_size_bytes": 3163210,
-      "signing_status": "pending; signing execution blocked by client security guard"
+      "signing_status": "signed, signature verified, aligned, exact source size; static validation passed",
+      "final_sha256": "1c34e3a81f158eaff8354fa23bda7c56bc879e183db05c5c066c7de3fb5334ff"
     },
     {
       "id": "v072-android8-arm32",
@@ -90,7 +92,8 @@
       "build_status": "rebuilt and statically validated; unsigned",
       "signed_output_name": "BioShock-Port-v0.7.2-Android8-PT-EN.apk",
       "final_size_bytes": 2978354,
-      "signing_status": "pending; signing execution blocked by client security guard"
+      "signing_status": "signed, signature verified, aligned, exact source size; static validation passed",
+      "final_sha256": "86cb8c601c8b6bc65ae16753853b12b0c9f6a131c6f8b8332df98a420a544a88"
     }
   ]
 }

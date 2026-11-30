@@ -18,6 +18,11 @@ BASE_PAD_NAME = "assets/.size-preservation.bin"
 
 
 def run(command: list[str]) -> None:
+    if command and command[0] == "apksigner":
+        bat = Path(os.environ.get("ANDROID_BUILD_TOOLS", "")) / "apksigner.bat"
+        if not bat.is_file():
+            raise FileNotFoundError(f"apksigner.bat not found: {bat}")
+        command = ["cmd.exe", "/c", str(bat), *command[1:]]
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     if result.returncode:
         raise RuntimeError(f"Falha ({result.returncode}) em {command[0]}: {result.stderr[-2000:]}")
@@ -40,7 +45,7 @@ def write_unsigned(source: Path, destination: Path, pad_name: str, pad_size: int
         for info in zin.infolist():
             new_info = copy(info)
             new_info.header_offset = 0
-            zout.writestr(new_info, zin.read(info.filename), compress_type=info.compress_type, compresslevel=6)
+            zout.writestr(new_info, zin.read(info.filename), compress_type=info.compress_type, compresslevel=9)
         if pad_size or comment_size:
             pad = zipfile.ZipInfo(pad_name, date_time=(2026, 1, 1, 0, 0, 0))
             pad.compress_type = zipfile.ZIP_STORED

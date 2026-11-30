@@ -10,6 +10,11 @@ from zipfile import ZipFile
 
 
 def run(command: list[str]) -> str:
+    if command and command[0] == "apksigner":
+        bat = Path(__import__("os").environ.get("ANDROID_BUILD_TOOLS", "")) / "apksigner.bat"
+        if not bat.is_file():
+            raise FileNotFoundError(f"apksigner.bat not found: {bat}")
+        command = ["cmd.exe", "/c", str(bat), *command[1:]]
     p = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if p.returncode:
         raise RuntimeError(p.stdout[-3000:])

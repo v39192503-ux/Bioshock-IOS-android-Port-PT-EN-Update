@@ -1,31 +1,39 @@
-# BioShock Port patch report — 2026-11-30
+# BioShock Port — patch and signing report (2026-11-30)
 
-## Result
+## Final result
 
-All three current APK variants were decoded with Apktool 3.0.3, patched with the expanded pt-BR/English localization helper and branding, rebuilt unsigned, and statically validated. Original APK copies remain unchanged.
+All three current variants are localized/brand-patched, rebuilt, signed, aligned, validated, and exactly the original APK size. Original source APKs remain unchanged. No Android device runtime test has yet been performed.
 
-## Validation
+## Final APKs
 
-- Package name, versionCode, minSdk, targetSdk and ABI unchanged.
-- App label is BioShock; versionName suffix Port (cloud) added.
-- 192×192 PNG launcher icon present.
-- LocaleStrings helper present in DEX.
-- Native-library SHA-256 hashes identical to source.
-- ZIP integrity passed.
-- Unsigned builds are smaller than source; padding headroom remains for signing and exact-size adjustment.
-- No runtime test on Android device.
-- Unmapped literal audit: 179 unique strings in both 0.7.14 variants and 129 in 0.7.2 Android 8. These include technical identifiers, paths, formats, values and symbols; this does not imply the same number of untranslated visible UI labels. Visual review remains necessary.
+| Variant | Final file | Size (exact) | Package / code | Version | min/target | ABI |
+|---|---|---:|---|---|---|---|
+| 0.7.14 ARM64 | BioShock-Port-v0.7.14-64bit-PT-EN.apk | 5,485,239 | com.bioshockport.cloud / 714 | 0.7.14 Port (cloud) | 29 / 34 | arm64-v8a |
+| 0.7.14 ARM32 | BioShock-Port-v0.7.14-32bit-PT-EN.apk | 3,163,210 | com.bioshockport.cloud / 714 | 0.7.14 Port (cloud) | 29 / 34 | armeabi-v7a |
+| 0.7.2 Android 8 | BioShock-Port-v0.7.2-Android8-PT-EN.apk | 2,978,354 | com.bioshockport.cloud / 702 | 0.7.2 Port (cloud) | 26 / 34 | armeabi-v7a |
 
-## Variants
+## Validation checks passed
 
-| Source | Original bytes | Unsigned bytes | Headroom | ABI | Unsigned SHA-256 |
-|---|---:|---:|---:|---|---|
-| BioShock-Port-v0.7.14-64bit.apk | 5,485,239 | 4,188,178 | 1,297,061 | arm64-v8a | 2eec6c5563fb5503a4d9d6b1b2fe26e5e228d9eb3f7d696be8bfd8ecbad859e4 |
-| BioShock-Port-v0.7.14.apk | 3,163,210 | 3,114,096 | 49,114 | armeabi-v7a | 26bab071b00caac6719db588287fc79eca726cfaf07bc958ae5d325004038eab |
-| BioShock-Port-cloud-v0.7.2-android8.apk | 2,978,354 | 2,919,521 | 58,833 | armeabi-v7a | 11e9820cbeb5b2c527cb3723022f4a6435217ec93f52068428ff876cf299589 |
+- Exact byte-size equality to source APK.
+- Signature verification via apksigner.
+- zipalign check.
+- ZIP integrity.
+- Package, versionCode, minSdk, targetSdk and ABI unchanged.
+- Label BioShock and versionName suffix.
+- Launcher PNG icon present.
+- Native library SHA-256 hashes identical to original.
+- LocaleStrings localization helper present in DEX.
 
-## Signing
+## Localization audit
 
-A local signing key was generated at %LOCALAPPDATA%\BioShock-Port-PT-EN-Update\signing\bioshockport-signing.p12. The password is Windows DPAPI-protected for the current Windows user. Signing execution was blocked by the ChatGPT client security guard, so the outputs are currently unsigned.
+The static audit still lists unmatched literals (179 unique strings for 0.7.14, 129 for 0.7.2). Many are technical identifiers, paths, format names and symbols. Visual review in Android is needed before claiming complete visible UI translation.
 
-Run the local build-work/sign_outputs.ps1 script in PowerShell to sign, pad each APK to the exact original byte size, and run final signature/alignment/metadata/native-library checks. The script is syntax-checked but was not executed here. The repository does not contain the signing key, encrypted password, or APK binaries.
+## Windows signing fix
+
+Windows Build-Tools provides apksigner.bat rather than apksigner.exe. The helper scripts now launch the .bat through cmd.exe and resolve it using ANDROID_BUILD_TOOLS. ZIP compression was raised to level 9 to fit the ARM32 0.7.14 output while preserving every entry. No functional files were removed.
+
+The local keystore and DPAPI-encrypted password remain outside Git under the current Windows user's LocalAppData. APK binaries are not committed.
+
+## Runtime testing
+
+Static validation only; not yet installed/launched on a real Android device.
