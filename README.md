@@ -2,22 +2,54 @@
 
 **Unofficial fork/update:** this project adds Brazilian Portuguese (PT-BR) localization to the port's launcher/UI. The original port and underlying work belong to **FrenchFritheFish**.
 
-## Latest APK release — v0.7.17
+## Latest published APK release — v0.8.1
 
-See [GitHub Releases](../../releases) for the latest signed APKs:
-- **ARM64 (64-bit), Android 10+** — BioShock Port v0.7.17
-- **ARM32 (32-bit), Android 10+** — BioShock Port v0.7.17
+See [GitHub Releases](../../releases) for the latest published signed APKs:
+- **ARM64 (64-bit), Android 10+** — BioShock Port v0.8.1
+- **ARM32 (32-bit), Android 10+** — BioShock Port v0.8.1
 
-Previous release history retains v0.7.15, v0.7.14, and Android 8 (ARM32) v0.7.2 assets.
+The v0.8.6 inputs are being prepared for a new PT-BR update; they are not a published release until the GitHub Actions workflow finishes successfully.
 
 ## Installation tutorial
 
 An installation tutorial is available here:
 https://github.com/v39192503-ux/Bioshock-IOS-android-Port-PT-EN-Update/releases/tag/ptbr-launcher-update-1
 
+## Source code and automated updates
+
+The complete public patcher source is maintained in:
+[`patch-kit/bioshock_patcher_project/`](patch-kit/bioshock_patcher_project/)
+
+It includes the DEX/AXML patcher, translation tables, safety checks, independent tests, source documentation and the future-update guide.
+
+New APK versions must be processed through **GitHub Actions** using the workflow **BioShock PT-BR update**. The workflow:
+1. Downloads the two original APKs from a temporary GitHub release.
+2. Generates APK inventories and untranslated-string reports.
+3. Runs the independent self-tests.
+4. Applies the PT-BR patch without changing native libraries.
+5. Verifies the project signing certificate and APK integrity.
+6. Publishes the two signed APKs, reports and public source archive in a new GitHub release.
+
+### Required signing secret
+
+Before running the workflow, configure the repository Actions secret named `BIOSHOCK_SIGNING_KEY_B64`. Its value must be the Base64 encoding of the project's original private PEM signing key.
+
+The private key is available only in the local private source backup. **Never commit it, upload it as a release asset, or include it in the public source archive.** The public certificate is included for signature verification. The stable certificate SHA-256 is:
+
+`aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50`
+
+### Running an update
+
+1. Upload exactly the two untouched original APKs as assets to a temporary GitHub release.
+2. Open **Actions → BioShock PT-BR update → Run workflow**.
+3. Enter the temporary input release tag and the new output release tag (for example, `v0.8.6-ptbr`).
+4. Wait for all audit, test, patch and signature checks to pass. Only then is the final release created.
+
+See [FUTURE_UPDATE_GUIDE_PT-BR.md](patch-kit/bioshock_patcher_project/FUTURE_UPDATE_GUIDE_PT-BR.md) for the complete procedure and safety rules.
+
 ## Bug reports / support
 
-If you encounter bugs, please report them to the original developer in the official Discord server:
+If you encounter bugs in the original port, please report them to the original developer in the official Discord server:
 https://discord.com/invite/XbbkNR3Rf
 
 ## Credits — original developer
@@ -34,5 +66,4 @@ https://discord.com/invite/XbbkNR3Rf
 
 ## Notes
 
-Use your own legally obtained game files where required. No game data or original APKs are included in this repository.
-
+Use your own legally obtained game files where required. No game data or original game files are included in the public source.

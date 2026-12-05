@@ -1,0 +1,20 @@
+{
+  "Sharpness: ": "Nitidez: ",
+  " It is cleared when the game starts.": " É apagado quando o jogo é iniciado.",
+  ": back as it is now, no restart needed": ": voltar ao estado atual, sem necessidade de reiniciar",
+  "Restart needed for ": "É necessário reiniciar para ",
+  " to apply": " para aplicar",
+  "Changes show on the HUD as you slide (a moment for each). 60% is the default; past about 150% the letters get bright rims.": "As alterações aparecem no HUD enquanto você desliza (um instante para cada valor). 60% é o padrão; acima de cerca de 150%, as letras ficam com contornos brilhantes.",
+  "Sharper HUD is off: turn it on to see this. 60% is the default.": "A nitidez aprimorada do HUD está desativada: ative-a para ver esta opção. 60% é o padrão.",
+  "This change applies": "Esta alteração será aplicada",
+  "These ": "Estas ",
+  " changes apply": " alterações serão aplicadas",
+  " when the game starts:": " quando o jogo iniciar:",
+  "\n\nProgress since your last save will be lost if you restart now.": "\n\nO progresso desde o último salvamento será perdido se você reiniciar agora.",
+  "Device and detail": "Dispositivo e detalhes",
+  "Language (voices: the game's own menu)": "Idioma (vozes: menu do próprio jogo)",
+  "open ": "abrir ",
+  " switched off": " desativado",
+  " used": " usado",
+  "clearing the ": "limpando "
+}

@@ -1,4 +1,4 @@
-﻿originals/
+originals/
 build-work/
 patched-apks/
 *.apk
@@ -6,6 +6,7 @@ patched-apks/
 *.keystore
 *.jks
 *.pem
+!patch-kit/bioshock_patcher_project/signing/signing_cert.pem
 *.p12
 *.pfx
 .env
@@ -13,3 +14,5 @@ patched-apks/
 **/decoded/
 **/candidate-*.apk
 **/localized-unsigned.apk
+__pycache__/
+*.py[cod]

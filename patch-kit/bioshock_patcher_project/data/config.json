@@ -1,0 +1,33 @@
+{
+  "_comment": "Edit this file, not the code. translation_files: first file wins on duplicate keys.",
+  "translation_files": [
+    "data/translations_ptbr_base.json",
+    "data/translations_ptbr_extra.json",
+    "data/translations_ptbr_fix_v0_8_1.json",
+    "data/translations_ptbr_v0_8_6.json"
+  ],
+  "label_replacements": {
+    "BioShock Port (cloud)": "BioShock",
+    "BioShock Port": "BioShock"
+  },
+  "never_translate": [
+    "Off",
+    "OK",
+    "English",
+    "Español",
+    "Italiano",
+    "Français",
+    "Deutsch",
+    "Fly",
+    "Walk",
+    "Delete"
+  ],
+  "allow_translate": [],
+  "launcher_class_prefix": "Lcom/bioshockport/",
+  "key_file": "signing/signing_key.pem",
+  "cert_file": "signing/signing_cert.pem",
+  "output_suffix": "-PT-BR",
+  "allow_structure_mismatch": [
+    " failed ("
+  ]
+}

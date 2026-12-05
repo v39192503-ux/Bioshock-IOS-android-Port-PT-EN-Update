@@ -1,0 +1,159 @@
+name: BioShock PT-BR update
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_release_tag:
+        description: "Tag da release temporária que contém os dois APKs originais"
+        required: true
+        type: string
+      output_release_tag:
+        description: "Tag da nova release, por exemplo v0.8.6-ptbr"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  patch-and-release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install patcher requirements
+        run: python -m pip install -r patch-kit/bioshock_patcher_project/requirements.txt
+
+      - name: Save clean public config
+        run: |
+          mkdir -p future-version
+          cp patch-kit/bioshock_patcher_project/data/config.json future-version/public-config.json
+
+      - name: Restore signing key from Actions secret
+        env:
+          SIGNING_KEY_B64: ${{ secrets.BIOSHOCK_SIGNING_KEY_B64 }}
+        run: |
+          test -n "$SIGNING_KEY_B64" || { echo "::error::Configure BIOSHOCK_SIGNING_KEY_B64 in repository Actions secrets."; exit 1; }
+          python - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          root = Path("patch-kit/bioshock_patcher_project")
+          key = base64.b64decode(os.environ["SIGNING_KEY_B64"], validate=True)
+          if not key.startswith(b"-----BEGIN"):
+              raise SystemExit("Signing secret is not a PEM private key.")
+          (root / "signing/ci-key.pem").write_bytes(key)
+          cfg_path = root / "data/config.json"
+          cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+          cfg["key_file"] = "signing/ci-key.pem"
+          cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Download original APK inputs
+        env:
+          INPUT_TAG: ${{ inputs.input_release_tag }}
+        run: |
+          mkdir -p future-version/input future-version/audit future-version/output
+          gh release download "$INPUT_TAG" --repo "$REPOSITORY" --pattern "*.apk" --dir future-version/input
+          mapfile -t APKS < <(find future-version/input -maxdepth 1 -type f -name '*.apk' | sort)
+          test "${#APKS[@]}" -eq 2 || { echo "::error::Expected exactly two original APKs (ARM64 and ARM32)."; exit 1; }
+          printf '%s\n' "${APKS[@]}"
+
+      - name: Audit original APKs
+        run: |
+          python patch-kit/bioshock_patcher_project/tools/prepare_future_update.py \
+            future-version/input/*.apk --outdir future-version/audit
+
+      - name: Run independent self-tests
+        run: |
+          for apk in future-version/input/*.apk; do
+            python patch-kit/bioshock_patcher_project/tests/selftest.py "$apk"
+          done
+
+      - name: Apply PT-BR patch
+        run: |
+          python patch-kit/bioshock_patcher_project/patch_apk.py patch \
+            future-version/input/*.apk --outdir future-version/output
+
+      - name: Verify signature and preserve native libraries
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          from zipfile import ZipFile
+          sys.path.insert(0, "patch-kit/bioshock_patcher_project")
+          from bioshock_patcher import apkio
+          from cryptography import x509
+          from cryptography.hazmat.primitives import hashes
+          root = Path("future-version")
+          cert = x509.load_pem_x509_certificate(Path("patch-kit/bioshock_patcher_project/signing/signing_cert.pem").read_bytes())
+          expected = "aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50"
+          if cert.fingerprint(hashes.SHA256()).hex() != expected:
+              raise SystemExit("Project certificate does not match the documented stable signer.")
+          inventories = {p.stem.removesuffix(".inventory"): json.loads(p.read_text()) for p in (root/"audit").glob("*.inventory.json")}
+          outputs = list((root/"output").glob("*-PT-BR.apk"))
+          if len(outputs) != 2:
+              raise SystemExit(f"Expected 2 patched APKs, found {len(outputs)}")
+          for out in outputs:
+              source_name = out.name.removesuffix("-PT-BR.apk") + ".apk"
+              inv = inventories.get(source_name.removesuffix(".apk"))
+              if inv is None:
+                  raise SystemExit(f"Missing source inventory for {source_name}")
+              if out.stat().st_size > inv["size"]:
+                  raise SystemExit(f"Output grew beyond original APK size: {out.name}")
+              data = out.read_bytes()
+              if apkio.read_v2_cert_sha256(data) != expected or not apkio.verify_v2(data, cert):
+                  raise SystemExit(f"Project signing verification failed: {out.name}")
+              with ZipFile(out) as z:
+                  if z.testzip() is not None:
+                      raise SystemExit(f"ZIP integrity failure: {out.name}")
+                  libs = {}
+                  for name in z.namelist():
+                      if name.startswith("lib/") and name.endswith(".so"):
+                          blob = z.read(name)
+                          libs[name] = {"size": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}
+              if libs != inv["native_libraries"]:
+                  raise SystemExit(f"Native libraries changed: {out.name}")
+              print(f"PASS: {out.name}; signature valid; native libraries unchanged; {out.stat().st_size} bytes")
+          PY
+
+      - name: Prepare release source archive and reports
+        run: |
+          cp future-version/public-config.json patch-kit/bioshock_patcher_project/data/config.json
+          mkdir -p future-version/release
+          cp future-version/audit/*.json future-version/release/
+          cp future-version/output/reports/*.json future-version/release/
+          zip -qr future-version/release/BioShock-PTBR-patcher-source.zip patch-kit/bioshock_patcher_project -x '*/ci-key.pem'
+
+      - name: Create GitHub release and publish APKs
+        env:
+          OUTPUT_TAG: ${{ inputs.output_release_tag }}
+        run: |
+          cat > future-version/release-notes.md <<'EOF'
+          # BioShock Port — atualização PT-BR
+
+          APKs ARM64 e ARM32 processados pelo patcher versionado do repositório.
+
+          - Inventários dos APKs originais e relatórios de candidatos incluídos.
+          - Testes independentes executados.
+          - Assinatura conferida com o certificado estável do projeto.
+          - Bibliotecas nativas verificadas como inalteradas.
+          - O teste em aparelho deve ser confirmado separadamente; a execução do workflow não representa teste físico.
+
+          O source público acompanha a release. A chave privada de assinatura permanece apenas nos GitHub Actions Secrets e no backup local.
+          EOF
+          gh release create "$OUTPUT_TAG" future-version/output/*-PT-BR.apk \
+            future-version/release/*.json \
+            future-version/release/BioShock-PTBR-patcher-source.zip \
+            --repo "$REPOSITORY" \
+            --title "BioShock Port $OUTPUT_TAG — PT-BR" \
+            --notes-file future-version/release-notes.md
