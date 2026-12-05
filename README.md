@@ -2,13 +2,13 @@
 
 **Unofficial fork/update:** this project adds Brazilian Portuguese (PT-BR) localization to the port's launcher/UI. The original port and underlying work belong to **FrenchFritheFish**.
 
-## Latest published APK release - v0.8.6-ptbr
+## Latest published APK release - v0.8.7-ptbr
 
-Download the latest signed PT-BR APKs from the [v0.8.6-ptbr GitHub Release](../../releases/tag/v0.8.6-ptbr):
-- **ARM64 (64-bit), Android 10+** - BioShock Port v0.8.6 PT-BR
-- **ARM32 (32-bit), Android 10+** - BioShock Port v0.8.6 PT-BR
+Download the latest signed PT-BR APKs from the [v0.8.7-ptbr GitHub Release](../../releases/tag/v0.8.7-ptbr):
+- **ARM64 (64-bit), Android 10+** - BioShock Port v0.8.7 PT-BR
+- **ARM32 (32-bit), Android 10+** - BioShock Port v0.8.7 PT-BR
 
-The release also includes APK audit inventories, untranslated-string reports, and the complete public patcher source archive. Signature verification and native-library preservation checks passed in GitHub Actions.
+The v0.8.7 update applies 602 translations from the maintained PT-BR set, adds newly reviewed launcher strings, preserves native libraries, and passes GitHub Actions signature and integrity checks. Physical-device testing remains separate. The release includes APK audit inventories, untranslated-string reports, and the complete public patcher source archive.
 
 ## Installation tutorial
 
@@ -32,9 +32,9 @@ New APK versions must be processed through **GitHub Actions** using the workflow
 
 ### Required signing secret
 
-Before running the workflow, configure the repository Actions secret named `BIOSHOCK_SIGNING_KEY_B64`. Its value must be the Base64 encoding of the project's original private PEM signing key.
+The repository Actions secret `BIOSHOCK_SIGNING_KEY_B64` contains the Base64 encoding of the project's original private PEM signing key.
 
-The private key is available only in the local private source backup. **Never commit it, upload it as a release asset, or include it in the public source archive.** The public certificate is included for signature verification. The stable certificate SHA-256 is:
+The private key must never be committed, uploaded as a release asset, or included in the public source archive. The public certificate is included for signature verification. The stable certificate SHA-256 is:
 
 `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50`
 
@@ -42,7 +42,7 @@ The private key is available only in the local private source backup. **Never co
 
 1. Upload exactly the two untouched original APKs as assets to a temporary GitHub release.
 2. Open **Actions → BioShock PT-BR update → Run workflow**.
-3. Enter the temporary input release tag and the new output release tag (for example, `v0.8.6-ptbr`).
+3. Enter the temporary input release tag and the new output release tag.
 4. Wait for all audit, test, patch and signature checks to pass. Only then is the final release created.
 
 See [FUTURE_UPDATE_GUIDE_PT-BR.md](patch-kit/bioshock_patcher_project/FUTURE_UPDATE_GUIDE_PT-BR.md) for the complete procedure and safety rules.
