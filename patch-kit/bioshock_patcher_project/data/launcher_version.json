@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "launcher_version": "0.9.34",
+  "package": "com.bioshockport.cloud",
+  "source_release_tag": "v0.9.34",
+  "translation_file": "data/translations_ptbr_v0_9_34.json",
+  "translation_entries": 118,
+  "translations_applied_per_apk": 710,
+  "source_apks": {
+    "BioShock-Port-v0.9.34-64bit.apk": {
+      "abi": "arm64-v8a",
+      "sha256": "c8c2028b84f740ae07f93f4bd8a813c497cf35d97451a9aed32abd1e825899ee"
+    },
+    "BioShock-Port-v0.9.34.apk": {
+      "abi": "armeabi-v7a",
+      "sha256": "43a3c455ff6d59c3b8cfa67f2e4b33c70524fdffda2afad3118ab9a942809c8a"
+    }
+  },
+  "notes": "Pinned baseline for the PT-BR launcher patch. Future upstream launcher releases must be audited and given a new versioned translation JSON and updated manifest before release."
+}

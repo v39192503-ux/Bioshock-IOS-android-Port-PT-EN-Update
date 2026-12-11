@@ -56,3 +56,15 @@ Não remova conteúdo do APK e não use `allow_translate` sem evidência no byte
 ## Resultado final
 
 Entregue os APKs separados por ABI, os inventários, relatórios, JSON de traduções, changelog, hashes e o source público. Nunca coloque `signing_key.pem` em um repositório público. Informe claramente se houve apenas validação estática ou teste real em aparelho.
+
+
+## Baseline version pinned: BioShock launcher 0.9.34
+
+The published PT-BR patch is specifically based on the original upstream launcher 0.9.34 (package com.bioshockport.cloud). Exact source APK SHA-256 values and ABIs are recorded in data/launcher_version.json. The version-specific glossary is data/translations_ptbr_v0_9_34.json (118 entries); with cumulative glossaries, the patcher applied 710 translations to each APK.
+
+Before patching, audit the original APKs and validate the baseline:
+
+    python tools/prepare_future_update.py input/*.apk --outdir audit
+    python tools/validate_launcher_target.py audit/*.inventory.json
+
+The validator deliberately fails if launcher version, package, ABI, or source APK hash differs. Do not bypass it for a new upstream release. For a future launcher version, inspect the new APKs, create translations_ptbr_vX_Y_Z.json, update data/config.json, then update data/launcher_version.json with the new version, source APK names, SHA-256 values, and ABIs. Add reviewed translations only; preserve older versioned dictionaries. Run all self-tests and verify both APKs before publishing.

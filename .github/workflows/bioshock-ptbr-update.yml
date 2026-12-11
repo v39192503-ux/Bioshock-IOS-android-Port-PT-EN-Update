@@ -72,6 +72,12 @@ jobs:
           python patch-kit/bioshock_patcher_project/tools/prepare_future_update.py \
             future-version/input/*.apk --outdir future-version/audit
 
+      - name: Validate pinned launcher baseline
+        run: |
+          python patch-kit/bioshock_patcher_project/tools/validate_launcher_target.py \
+            future-version/audit/*.inventory.json \
+            --manifest patch-kit/bioshock_patcher_project/data/launcher_version.json
+
       - name: Run independent self-tests
         run: |
           for apk in future-version/input/*.apk; do
