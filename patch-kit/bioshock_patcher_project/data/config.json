@@ -3,9 +3,9 @@
   "translation_files": [
     "data/translations_ptbr_base.json",
     "data/translations_ptbr_extra.json",
-    "data/translations_ptbr_fix_v0_8_1.json",
-    "data/translations_ptbr_v0_8_6.json",
-    "data/translations_ptbr_v0_8_7.json"
+    "data/translations_ptbr_v0_9_1.json",
+    "data/translations_ptbr_v0_9_13.json",
+    "data/translations_ptbr_v0_9_34.json"
   ],
   "label_replacements": {
     "BioShock Port (cloud)": "BioShock",
@@ -23,12 +23,15 @@
     "Walk",
     "Delete"
   ],
-  "allow_translate": [],
+  "allow_translate": [
+    "/files or Android/obb/"
+  ],
   "launcher_class_prefix": "Lcom/bioshockport/",
   "key_file": "signing/signing_key.pem",
   "cert_file": "signing/signing_cert.pem",
   "output_suffix": "-PT-BR",
   "allow_structure_mismatch": [
-    " failed ("
+    " failed (",
+    " to apply"
   ]
 }
