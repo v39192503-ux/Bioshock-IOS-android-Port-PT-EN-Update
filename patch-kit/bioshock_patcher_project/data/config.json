@@ -5,7 +5,8 @@
     "data/translations_ptbr_extra.json",
     "data/translations_ptbr_v0_9_1.json",
     "data/translations_ptbr_v0_9_13.json",
-    "data/translations_ptbr_v0_9_34.json"
+    "data/translations_ptbr_v0_9_34.json",
+    "data/translations_ptbr_v0_9_60.json"
   ],
   "label_replacements": {
     "BioShock Port (cloud)": "BioShock",
@@ -67,7 +68,15 @@
     "iPhone",
     "iPad",
     "BioShock Remastered's",
-    "Remastered"
+    "Remastered",
+    "60 fps",
+    "Mouse 4",
+    "Mouse 5",
+    "Mouse Left",
+    "Mouse Middle",
+    "Mouse Right",
+    "Wheel Down",
+    "Wheel Up"
   ],
   "allow_translate": [
     "/files or Android/obb/"
