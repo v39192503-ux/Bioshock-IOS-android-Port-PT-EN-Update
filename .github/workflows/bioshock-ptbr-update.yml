@@ -75,16 +75,31 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
         id: audit
 
-      - name: Automatically translate new launcher strings
-        env:
-          BIOSHOCK_TRANSLATION_API_KEY: ${{ secrets.BIOSHOCK_TRANSLATION_API_KEY }}
-          BIOSHOCK_TRANSLATION_API_URL: ${{ vars.BIOSHOCK_TRANSLATION_API_URL }}
-          BIOSHOCK_TRANSLATION_MODEL: ${{ vars.BIOSHOCK_TRANSLATION_MODEL }}
+      - name: Export free manual translation review template
+        id: manual_review
         run: |
-          python patch-kit/bioshock_patcher_project/tools/auto_translate_candidates.py \
+          mkdir -p future-version/manual-review
+          python patch-kit/bioshock_patcher_project/tools/export_manual_translations.py \
             --candidate-files future-version/audit/*.untranslated.json \
             --version "${{ steps.audit.outputs.version }}" \
-            --config patch-kit/bioshock_patcher_project/data/config.json
+            --outdir future-version/manual-review | tee future-version/manual-review/export.log
+          COUNT="$(sed -n 's/^SAFE_COUNT=//p' future-version/manual-review/export.log)"
+          echo "safe_count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Upload free translation review template
+        if: steps.manual_review.outputs.safe_count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BioShock-PTBR-manual-translation-v${{ steps.audit.outputs.version }}
+          path: future-version/manual-review/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Stop safely until manual translations are reviewed
+        if: steps.manual_review.outputs.safe_count != '0'
+        run: |
+          echo "::error::New safe launcher strings need free manual PT-BR translation. Download the workflow artifact, fill the JSON template, add it under patch-kit/bioshock_patcher_project/data/, register it in data/config.json, commit, and rerun with a new output tag. No APK was published."
+          exit 1
 
       - name: Re-audit and require complete safe launcher coverage
         run: |

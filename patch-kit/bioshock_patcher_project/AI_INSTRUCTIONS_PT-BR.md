@@ -9,23 +9,16 @@ O patcher mantém um glossário cumulativo e aplica traduções seguras nas duas
 3. Confirma que os arquivos pertencem à mesma versão e são ARM32 + ARM64.
 4. Descobre strings ainda não traduzidas no DEX do launcher, resources.arsc e XMLs binários de res.
 5. Reutiliza todo o glossário cumulativo.
-6. Traduz novas strings seguras usando um endpoint OpenAI-compatible quando configurado.
+6. Exporta strings seguras novas em um modelo JSON para tradução manual gratuita; não chama API externa.
 7. Valida placeholders, quebras de linha, espaços, aspas e parênteses.
 8. Aplica a tradução nos dois APKs e executa testes, assinatura e comparação das bibliotecas.
 9. Atualiza o glossário versionado e o CHANGELOG_PT-BR.md.
 10. Publica APKs, relatórios e source público juntos.
 
-## Configuração da tradução automática
-No GitHub, abrir Settings → Secrets and variables → Actions e criar o secret:
-- BIOSHOCK_TRANSLATION_API_KEY: chave de API do provedor compatível com OpenAI.
+## Tradução gratuita de novas strings
+Não configurar BIOSHOCK_TRANSLATION_API_KEY nem qualquer chave de tradução. Quando houver textos seguros novos, o workflow cria um artefato com um JSON-modelo e interrompe a publicação. Baixe o artefato, traduza/revise os valores mantendo as chaves originais e todos os placeholders, copie o JSON preenchido para data/, registre seu caminho em data/config.json -> translation_files, faça commit e execute novamente o workflow com uma nova tag de saída.
 
-Opcionalmente, criar Actions Variables:
-- BIOSHOCK_TRANSLATION_API_URL: endpoint /v1/chat/completions, se usar provedor compatível.
-- BIOSHOCK_TRANSLATION_MODEL: modelo de tradução desejado. O padrão do script é gpt-4o-mini.
-
-A chave é lida somente pelo GitHub Actions; não é gravada no repositório nem nos APKs. O uso da API pode gerar cobrança no provedor, conforme a conta e o modelo. Não inserir a chave no chat, em arquivos do repositório ou no source ZIP.
-
-Se não houver strings novas, o workflow não precisa chamar a API. Se houver strings seguras novas e a chave não estiver configurada, o workflow para sem publicar APK parcialmente traduzido.
+A tradução pode ser feita com revisão humana/assistida, sem API paga. O workflow não publica se houver qualquer texto seguro pendente ou estrutura de recurso não auditada.
 
 ## Segurança e cobertura
 - Entradas marcadas como risky ou ligadas à lógica não são traduzidas automaticamente.

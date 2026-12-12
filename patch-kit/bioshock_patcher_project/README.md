@@ -24,14 +24,13 @@ O patcher reutiliza os glossários cumulativos e identifica a versão/ABI direta
 1. Exige um par ARM32 + ARM64 da mesma versão e pacote.
 2. Audita DEX, resources.arsc e XMLs binários em res/.
 3. Detecta strings novas ainda não traduzidas.
-4. Usa o secret `BIOSHOCK_TRANSLATION_API_KEY` para traduzir candidatos seguros por endpoint OpenAI-compatible.
-5. Valida placeholders, espaços, quebras de linha, aspas e parênteses.
-6. Reaudita e bloqueia a publicação se ainda houver strings seguras sem tradução.
+4. Gera um modelo JSON gratuito com os textos seguros pendentes e disponibiliza-o como artefato do workflow.
+5. Se houver textos novos, interrompe a publicação com segurança. Revise/traduza o JSON manualmente, adicione-o a `data/`, registre-o em `data/config.json`, faça commit e execute novamente o workflow com uma nova tag de saída.
+6. Valida placeholders, espaços, quebras de linha, aspas e parênteses e bloqueia a publicação se ainda houver strings seguras sem tradução.
 7. Aplica o glossário nos dois APKs, executa os self-tests, confere assinatura e bibliotecas nativas.
-8. Atualiza o JSON versionado, o changelog e publica os dois APKs juntos.
+8. Atualiza o changelog e publica os dois APKs juntos.
 
-Configure o secret em GitHub → Settings → Secrets and variables → Actions. Opcionalmente, configure as variables `BIOSHOCK_TRANSLATION_API_URL` e `BIOSHOCK_TRANSLATION_MODEL`. O uso da API pode ter custo. Sem o secret, uma atualização sem strings novas ainda pode passar; se surgirem novas strings seguras, o workflow para sem publicar uma tradução parcial.
-
+**Modo gratuito:** não exige chave de API, cartão ou serviço de tradução pago. Textos novos são exportados para revisão humana/assistida; o workflow nunca inventa traduções nem publica APK incompleto. Se não houver strings novas seguras, o fluxo segue automaticamente.
 “Universal” significa adaptável a novas versões deste BioShock Port enquanto package e formatos internos forem compatíveis. DEX/AXML desconhecido, ABI inesperada ou falha de verificação interrompe o processo com segurança; não se deve forçar o patch.
 
 ## Como a tradução fica segura (não mexe nas configurações)

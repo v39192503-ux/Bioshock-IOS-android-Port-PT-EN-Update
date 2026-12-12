@@ -159,11 +159,13 @@ O workflow atual valida o par de APKs pela versão e ABI detectadas, sem fixar h
 ```bash
 python tools/prepare_future_update.py input/*.apk --outdir audit
 python tools/validate_apk_pair.py audit/*.inventory.json
-python tools/auto_translate_candidates.py --candidate-files audit/*.untranslated.json --version VERSION_DETECTADA
+python tools/export_manual_translations.py --candidate-files audit/*.untranslated.json --version VERSION_DETECTADA --outdir manual-review
+# Revise o JSON exportado, preencha todas as traduções seguras e copie-o para data/.
+# Registre o arquivo em data/config.json -> translation_files antes de continuar.
 python tools/prepare_future_update.py input/*.apk --outdir audit-final
 python tools/check_translation_coverage.py audit-final/*.untranslated.json
 ```
 
-A etapa de tradução automática precisa do secret `BIOSHOCK_TRANSLATION_API_KEY` no GitHub Actions quando existirem novas strings seguras. A IA traduz somente textos não protegidos; entradas marcadas como risky permanecem intactas. O patcher aplica glossários nos DEX, resources.arsc e XMLs binários compatíveis em res/. Se a estrutura mudar, o processo para e exige adaptação/testes antes de publicar.
+O fluxo padrão é gratuito e não usa API externa. Quando houver strings seguras novas, o GitHub Actions gera um artefato com um JSON-modelo vazio e interrompe a publicação. Traduza/revise os valores, mantenha as chaves originais, copie o JSON preenchido para data/, registre o caminho em data/config.json -> translation_files, faça commit e execute novamente o workflow usando uma nova tag de saída. Entradas protegidas/risky permanecem intactas. O patcher aplica glossários nos DEX, resources.arsc e XMLs binários compatíveis em res/. Se a estrutura mudar, o processo para e exige adaptação/testes antes de publicar.
 
-A tradução automática por API pode gerar cobrança. Nunca colocar a chave de API ou a chave privada de assinatura no repositório, no APK ou no source ZIP.
+Não é necessário configurar BIOSHOCK_TRANSLATION_API_KEY, cartão ou serviço pago. Nunca coloque a chave privada de assinatura no repositório, no APK ou no source ZIP.
