@@ -1,5 +1,42 @@
 # Histórico de atualizações — BioShock Port PT-BR
 
+## BioShock Port v0.9.60 — PT-BR (2026-12-12)
+
+### Novidades
+- Patcher adaptável à versão detectada nos APKs originais; sem hash de versão fixado no workflow.
+- Tradução aplicada aos textos reconhecidos no DEX, resources.arsc e XMLs binários de res.
+- Traduções novas geradas em glossário versionado quando o segredo de tradução está configurado.
+- XMLs de recursos não suportados: 0.
+
+### APKs
+- BioShock-Port-cloud-v0.9.60-64bit-PT-BR-VER40.apk
+- BioShock-Port-cloud-v0.9.60-32bit-PT-BR-VER40.apk
+
+### Traduções aplicadas
+- BioShock-Port-cloud-v0.9.60-64bit-PT-BR.apk.report.json: 710 DEX strings
+- BioShock-Port-cloud-v0.9.60-PT-BR.apk.report.json: 710 DEX strings
+- BioShock-Port-cloud-v0.9.60-64bit-PT-BR.apk.report.json: resources.arsc=1; res XML=0
+- BioShock-Port-cloud-v0.9.60-PT-BR.apk.report.json: resources.arsc=1; res XML=0
+
+### Verificações
+- Par ARM32 + ARM64 da mesma versão: validado.
+- Selftests independentes: executados para ambos os APKs.
+- Assinatura estável do projeto: verificada.
+- Bibliotecas nativas: preservadas.
+- Strings seguras não traduzidas: 0.
+- Strings protegidas por possível uso lógico: 58 (mantidas sem alteração).
+- Teste em aparelho: não realizado pelo workflow.
+
+### Integridade
+- SHA-256 BioShock-Port-cloud-v0.9.60-64bit-PT-BR-VER40.apk: b8d1de000a28b3d98865960ced005fa81074c890648490ebb4a8c65839e92091
+- SHA-256 BioShock-Port-cloud-v0.9.60-32bit-PT-BR-VER40.apk: d177389eab9cd46d22c13e727e6c764b4bfdf80e2229e0e8f5dac0909f7ba772
+
+### Créditos
+- Port original: FrenchFritheFish.
+- Tradução e empacotamento: By VER40.
+
+---
+
 Este arquivo é cumulativo. Em cada atualização, adicionar uma nova seção no topo e preservar todas as versões anteriores. Os mesmos dados devem aparecer nas notas da GitHub Release.
 
 ## Ferramenta de tradução universal — 2026-12-12
