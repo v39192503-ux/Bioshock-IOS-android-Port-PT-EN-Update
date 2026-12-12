@@ -60,18 +60,56 @@ def protect_filter(table, cfg, raw):
         else: keep[k] = v
     return keep, dropped
 
-def untranslated_candidates(dex_blobs, table, cfg):
-    """UI-looking strings in launcher classes that have no translation yet (for the next translator)."""
+def untranslated_candidates(dex_blobs, table, cfg, extra_strings=None):
+    """Find untranslated UI-like strings in launcher DEX and supplied resource pools.
+
+    extra_strings is an iterable of (string, source_label) pairs, e.g. resources.arsc
+    and compiled res/*.xml. Logic-linked and non-launcher-shared strings are marked
+    risky and are never sent to automatic translation.
+    """
     out = {}
+    prefix = cfg.get('launcher_class_prefix', 'Lcom/bioshockport/')
+    protected_texts = {}
     for raw in dex_blobs:
         D = Dex(raw)
+        prot = protected_indices(raw, prefix)
+        for idx, reason in prot.items():
+            if idx < len(D.strs):
+                protected_texts.setdefault(D.strs[idx], set()).add(reason)
         for c, m, mid, co in D.methods_code():
-            if not co or not c.startswith(cfg.get('launcher_class_prefix', 'Lcom/bioshockport/')): continue
+            if not co or not c.startswith(prefix):
+                continue
             for p, op, i in D.const_strings(co):
-                s = D.strs[i]
-                if s in table or not UI_HINT.search(s) or looks_like_identifier(s): continue
-                out.setdefault(s, []).append(m)
+                text = D.strs[i]
+                if text in table or not UI_HINT.search(text) or looks_like_identifier(text):
+                    continue
+                out.setdefault(text, set()).add(m)
+
+    for text, source in (extra_strings or []):
+        if text in table or not UI_HINT.search(text) or looks_like_identifier(text):
+            continue
+        if len(text) > 500:
+            continue
+        out.setdefault(text, set()).add(source)
+
     risky = {}
+    never = set(cfg.get('never_translate', []))
+    for key in out:
+        if key in never:
+            risky.setdefault(key, set()).add('never_translate list')
+        if looks_like_identifier(key):
+            risky.setdefault(key, set()).add('identifier/path guard')
     for raw in dex_blobs:
-        risky.update(risky_strings(raw, list(out)))
-    return {k: {'methods': sorted(set(v))[:4], 'risky': risky.get(k, [])} for k, v in out.items()}
+        for key, reasons in risky_strings(raw, list(out)).items():
+            risky.setdefault(key, set()).update(reasons)
+    for key, reasons in protected_texts.items():
+        if key in out:
+            risky.setdefault(key, set()).update(reasons)
+
+    return {
+        key: {
+            'methods': sorted(methods)[:6],
+            'risky': sorted(risky.get(key, set()))
+        }
+        for key, methods in out.items()
+    }

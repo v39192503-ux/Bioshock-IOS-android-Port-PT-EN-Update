@@ -56,7 +56,7 @@ def manifest_info(b):
     sp = read_pool(b, 8); o = 8
     _, hs, sz = struct.unpack_from('<HHI', b, o); o += sz
     info = {'labels': [], 'versionName': None, 'minSdk': None, 'targetSdk': None, 'package': None,
-            'extractNativeLibs': None}
+            'extractNativeLibs': None, 'versionCode': None, 'versionCodeMajor': None}
     while o < len(b):
         t, hs, sz = struct.unpack_from('<HHI', b, o)
         if t == 0x0102:
@@ -66,6 +66,8 @@ def manifest_info(b):
                 an = sp[anm]
                 if an == 'label' and vt == 3: info['labels'].append(sp[vd])
                 elif an == 'versionName': info['versionName'] = sp[vd] if vt == 3 else None
+                elif an == 'versionCode': info['versionCode'] = vd
+                elif an == 'versionCodeMajor': info['versionCodeMajor'] = vd
                 elif an == 'package': info['package'] = sp[vd] if vt == 3 else None
                 elif an == 'minSdkVersion': info['minSdk'] = vd
                 elif an == 'targetSdkVersion': info['targetSdk'] = vd

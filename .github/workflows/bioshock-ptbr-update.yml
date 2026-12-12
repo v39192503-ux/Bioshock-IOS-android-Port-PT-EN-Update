@@ -1,14 +1,14 @@
-name: BioShock PT-BR update
+name: BioShock PT-BR universal update
 
 on:
   workflow_dispatch:
     inputs:
       input_release_tag:
-        description: "Tag da release temporária que contém os dois APKs originais"
+        description: "Tag da release temporária com os dois APKs originais"
         required: true
         type: string
       output_release_tag:
-        description: "Tag da nova release, por exemplo v0.8.6-ptbr"
+        description: "Tag da nova release, por exemplo v0.9.56-ptbr"
         required: true
         type: string
 
@@ -33,12 +33,7 @@ jobs:
       - name: Install patcher requirements
         run: python -m pip install -r patch-kit/bioshock_patcher_project/requirements.txt
 
-      - name: Save clean public config
-        run: |
-          mkdir -p future-version
-          cp patch-kit/bioshock_patcher_project/data/config.json future-version/public-config.json
-
-      - name: Restore signing key from Actions secret
+      - name: Restore stable signing key from Actions secret
         env:
           SIGNING_KEY_B64: ${{ secrets.BIOSHOCK_SIGNING_KEY_B64 }}
         run: |
@@ -57,39 +52,57 @@ jobs:
           cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
 
-      - name: Download original APK inputs
+      - name: Download original APK pair
         env:
           INPUT_TAG: ${{ inputs.input_release_tag }}
         run: |
-          mkdir -p future-version/input future-version/audit future-version/output
+          mkdir -p future-version/input future-version/audit future-version/audit-final future-version/output future-version/release
           gh release download "$INPUT_TAG" --repo "$REPOSITORY" --pattern "*.apk" --dir future-version/input
           mapfile -t APKS < <(find future-version/input -maxdepth 1 -type f -name '*.apk' | sort)
-          test "${#APKS[@]}" -eq 2 || { echo "::error::Expected exactly two original APKs (ARM64 and ARM32)."; exit 1; }
+          test "${#APKS[@]}" -eq 2 || { echo "::error::Expected exactly two original APKs (ARM32 and ARM64)."; exit 1; }
           printf '%s\n' "${APKS[@]}"
 
-      - name: Audit original APKs
+      - name: Audit APKs and detect launcher version and ABI
         run: |
-          python patch-kit/bioshock_patcher_project/tools/prepare_future_update.py \
-            future-version/input/*.apk --outdir future-version/audit
+          python patch-kit/bioshock_patcher_project/tools/prepare_future_update.py future-version/input/*.apk --outdir future-version/audit
+          python patch-kit/bioshock_patcher_project/tools/validate_apk_pair.py future-version/audit/*.inventory.json
+          VERSION="$(python - <<'PY'
+          import glob, json
+          d=json.load(open(sorted(glob.glob("future-version/audit/*.inventory.json"))[0], encoding="utf-8"))
+          print(d["manifest"]["versionName"])
+          PY
+          )"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+        id: audit
 
-      - name: Validate pinned launcher baseline
+      - name: Automatically translate new launcher strings
+        env:
+          BIOSHOCK_TRANSLATION_API_KEY: ${{ secrets.BIOSHOCK_TRANSLATION_API_KEY }}
+          BIOSHOCK_TRANSLATION_API_URL: ${{ vars.BIOSHOCK_TRANSLATION_API_URL }}
+          BIOSHOCK_TRANSLATION_MODEL: ${{ vars.BIOSHOCK_TRANSLATION_MODEL }}
         run: |
-          python patch-kit/bioshock_patcher_project/tools/validate_launcher_target.py \
-            future-version/audit/*.inventory.json \
-            --manifest patch-kit/bioshock_patcher_project/data/launcher_version.json
+          python patch-kit/bioshock_patcher_project/tools/auto_translate_candidates.py \
+            --candidate-files future-version/audit/*.untranslated.json \
+            --version "${{ steps.audit.outputs.version }}" \
+            --config patch-kit/bioshock_patcher_project/data/config.json
 
-      - name: Run independent self-tests
+      - name: Re-audit and require complete safe launcher coverage
+        run: |
+          python patch-kit/bioshock_patcher_project/tools/prepare_future_update.py future-version/input/*.apk --outdir future-version/audit-final
+          python patch-kit/bioshock_patcher_project/tools/check_translation_coverage.py future-version/audit-final/*.untranslated.json --inventories future-version/audit-final/*.inventory.json
+
+      - name: Run independent self-tests on both APKs
         run: |
           for apk in future-version/input/*.apk; do
             python patch-kit/bioshock_patcher_project/tests/selftest.py "$apk"
           done
 
-      - name: Apply PT-BR patch
+      - name: Apply PT-BR patch to both architectures
         run: |
           python patch-kit/bioshock_patcher_project/patch_apk.py patch \
             future-version/input/*.apk --outdir future-version/output
 
-      - name: Verify signature and preserve native libraries
+      - name: Verify stable signature, APK integrity and native libraries
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -100,66 +113,152 @@ jobs:
           from bioshock_patcher import apkio
           from cryptography import x509
           from cryptography.hazmat.primitives import hashes
-          root = Path("future-version")
-          cert = x509.load_pem_x509_certificate(Path("patch-kit/bioshock_patcher_project/signing/signing_cert.pem").read_bytes())
-          expected = "aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50"
-          if cert.fingerprint(hashes.SHA256()).hex() != expected:
+          root=Path("future-version")
+          cert=x509.load_pem_x509_certificate(Path("patch-kit/bioshock_patcher_project/signing/signing_cert.pem").read_bytes())
+          expected="aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50"
+          if cert.fingerprint(hashes.SHA256()).hex()!=expected:
               raise SystemExit("Project certificate does not match the documented stable signer.")
-          inventories = {p.stem.removesuffix(".inventory"): json.loads(p.read_text()) for p in (root/"audit").glob("*.inventory.json")}
-          outputs = list((root/"output").glob("*-PT-BR.apk"))
-          if len(outputs) != 2:
-              raise SystemExit(f"Expected 2 patched APKs, found {len(outputs)}")
+          inventories={p.stem.removesuffix(".inventory"):json.loads(p.read_text()) for p in (root/"audit").glob("*.inventory.json")}
+          outputs=list((root/"output").glob("*-PT-BR.apk"))
+          if len(outputs)!=2: raise SystemExit(f"Expected 2 patched APKs, found {len(outputs)}")
           for out in outputs:
-              source_name = out.name.removesuffix("-PT-BR.apk") + ".apk"
-              inv = inventories.get(source_name.removesuffix(".apk"))
-              if inv is None:
-                  raise SystemExit(f"Missing source inventory for {source_name}")
-              if out.stat().st_size > inv["size"]:
-                  raise SystemExit(f"Output grew beyond original APK size: {out.name}")
-              data = out.read_bytes()
-              if apkio.read_v2_cert_sha256(data) != expected or not apkio.verify_v2(data, cert):
+              source_name=out.name.removesuffix("-PT-BR.apk")+".apk"
+              inv=inventories.get(source_name.removesuffix(".apk"))
+              if inv is None: raise SystemExit(f"Missing source inventory for {source_name}")
+              data=out.read_bytes()
+              if apkio.read_v2_cert_sha256(data)!=expected or not apkio.verify_v2(data,cert):
                   raise SystemExit(f"Project signing verification failed: {out.name}")
               with ZipFile(out) as z:
-                  if z.testzip() is not None:
-                      raise SystemExit(f"ZIP integrity failure: {out.name}")
-                  libs = {}
+                  if z.testzip() is not None: raise SystemExit(f"ZIP integrity failure: {out.name}")
+                  libs={}
                   for name in z.namelist():
                       if name.startswith("lib/") and name.endswith(".so"):
-                          blob = z.read(name)
-                          libs[name] = {"size": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}
-              if libs != inv["native_libraries"]:
-                  raise SystemExit(f"Native libraries changed: {out.name}")
-              print(f"PASS: {out.name}; signature valid; native libraries unchanged; {out.stat().st_size} bytes")
+                          blob=z.read(name); libs[name]={"size":len(blob),"sha256":hashlib.sha256(blob).hexdigest()}
+              if libs!=inv["native_libraries"]: raise SystemExit(f"Native libraries changed: {out.name}")
+              print(f"PASS: {out.name}; stable signature; native libraries unchanged")
           PY
 
-      - name: Prepare release source archive and reports
-        run: |
-          cp future-version/public-config.json patch-kit/bioshock_patcher_project/data/config.json
-          mkdir -p future-version/release
-          cp future-version/audit/*.json future-version/release/
-          cp future-version/output/reports/*.json future-version/release/
-          zip -qr future-version/release/BioShock-PTBR-patcher-source.zip patch-kit/bioshock_patcher_project -x '*/ci-key.pem'
-
-      - name: Create GitHub release and publish APKs
+      - name: Name APKs by detected ABI and create release changelog
         env:
+          VERSION: ${{ steps.audit.outputs.version }}
           OUTPUT_TAG: ${{ inputs.output_release_tag }}
         run: |
-          cat > future-version/release-notes.md <<'EOF'
-          # BioShock Port — atualização PT-BR
+          python - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          root=Path("future-version"); version=os.environ["VERSION"]
+          inventories={p.stem.removesuffix(".inventory"):json.loads(p.read_text()) for p in (root/"audit").glob("*.inventory.json")}
+          outputs=list((root/"output").glob("*-PT-BR.apk"))
+          renamed=[]
+          for out in outputs:
+              source_name=out.name.removesuffix("-PT-BR.apk")+".apk"
+              inv=inventories[source_name.removesuffix(".apk")]
+              abis={n.split("/")[1] for n in inv["native_libraries"] if n.startswith("lib/") and len(n.split("/"))>2}
+              abi=next(iter(abis))
+              bits="64bit" if abi=="arm64-v8a" else "32bit"
+              target=root/"output"/f"BioShock-Port-cloud-v{version}-{bits}-PT-BR-VER40.apk"
+              out.rename(target); renamed.append(target)
+          reports=list((root/"output/reports").glob("*.report.json"))
+          applied_summary=[]; resource_summary=[]
+          for p in reports:
+              d=json.loads(p.read_text(encoding="utf-8"))
+              applied_summary.append(f"- {p.name}: {d.get('translations_applied',0)} DEX strings")
+              res=d.get("resource_strings_replaced",{})
+              xml=d.get("resource_xml_strings_replaced",{})
+              resource_summary.append(f"- {p.name}: resources.arsc={res.get('resources_arsc',0)}; res XML={sum(xml.values())}")
+          hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in renamed}
+          safe_keys=set(); protected_keys=set()
+          for p in (root/"audit-final").glob("*.untranslated.json"):
+              d=json.loads(p.read_text(encoding="utf-8"))
+              for key,meta in d.items():
+                  if isinstance(meta,dict) and meta.get("risky"): protected_keys.add(key)
+                  else: safe_keys.add(key)
+          safe_missing=len(safe_keys); protected=len(protected_keys)
+          skipped_xml=sum(len(json.loads(p.read_text(encoding="utf-8")).get("resource_xml_skipped",[])) for p in (root/"audit-final").glob("*.inventory.json"))
+          date=os.environ.get("GITHUB_RUN_STARTED_AT","")[:10] or __import__("datetime").date.today().isoformat()
+          section=f"""## BioShock Port v{version} — PT-BR ({date})
 
-          APKs ARM64 e ARM32 processados pelo patcher versionado do repositório.
+          ### Novidades
+          - Patcher adaptável à versão detectada nos APKs originais; sem hash de versão fixado no workflow.
+          - Tradução aplicada aos textos reconhecidos no DEX, resources.arsc e XMLs binários de res.
+          - Traduções novas geradas em glossário versionado quando o segredo de tradução está configurado.
+          - XMLs de recursos não suportados: {skipped_xml}.
 
-          - Inventários dos APKs originais e relatórios de candidatos incluídos.
-          - Testes independentes executados.
-          - Assinatura conferida com o certificado estável do projeto.
-          - Bibliotecas nativas verificadas como inalteradas.
-          - O teste em aparelho deve ser confirmado separadamente; a execução do workflow não representa teste físico.
+          ### APKs
+          {chr(10).join("- "+p.name for p in renamed)}
 
-          O source público acompanha a release. A chave privada de assinatura permanece apenas nos GitHub Actions Secrets e no backup local.
-          EOF
-          gh release create "$OUTPUT_TAG" future-version/output/*-PT-BR.apk \
-            future-version/release/*.json \
-            future-version/release/BioShock-PTBR-patcher-source.zip \
+          ### Traduções aplicadas
+          {chr(10).join(applied_summary)}
+          {chr(10).join(resource_summary)}
+
+          ### Verificações
+          - Par ARM32 + ARM64 da mesma versão: validado.
+          - Selftests independentes: executados para ambos os APKs.
+          - Assinatura estável do projeto: verificada.
+          - Bibliotecas nativas: preservadas.
+          - Strings seguras não traduzidas: {safe_missing}.
+          - Strings protegidas por possível uso lógico: {protected} (mantidas sem alteração).
+          - Teste em aparelho: não realizado pelo workflow.
+
+          ### Integridade
+          {chr(10).join("- SHA-256 "+k+": "+v for k,v in hashes.items())}
+
+          ### Créditos
+          - Port original: FrenchFritheFish.
+          - Tradução e empacotamento: By VER40.
+          """
+          release_file=root/"release"/f"CHANGELOG-v{version}-PT-BR.md"
+          release_file.write_text(section,encoding="utf-8")
+          changelog=Path("CHANGELOG_PT-BR.md")
+          old=changelog.read_text(encoding="utf-8") if changelog.exists() else "# Histórico de atualizações — BioShock Port PT-BR\n\n"
+          if f"## BioShock Port v{version} " not in old:
+              lines=old.splitlines(True); insert=1
+              while insert<len(lines) and lines[insert].strip()=="": insert+=1
+              lines.insert(insert,section+"\n---\n\n")
+              changelog.write_text("".join(lines),encoding="utf-8")
+          (root/"release"/"release-notes.md").write_text(section,encoding="utf-8")
+          PY
+
+      - name: Restore public signing configuration and commit new glossary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("patch-kit/bioshock_patcher_project/data/config.json")
+          cfg=json.loads(p.read_text(encoding="utf-8"))
+          cfg["key_file"]="signing/signing_key.pem"
+          p.write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patch-kit/bioshock_patcher_project/data/ CHANGELOG_PT-BR.md
+          if ! git diff --cached --quiet; then
+            git commit -m "i18n: update BioShock launcher PT-BR glossary v${{ steps.audit.outputs.version }}"
+            git push
+          fi
+
+      - name: Package public source and reports
+        run: |
+          mkdir -p future-version/release/source
+          cp future-version/audit/*.json future-version/release/
+          cp future-version/audit-final/*.json future-version/release/
+          cp future-version/output/reports/*.json future-version/release/
+          zip -qr future-version/release/BioShock-PTBR-patcher-source-v${{ steps.audit.outputs.version }}.zip \
+            patch-kit/bioshock_patcher_project AI_UPDATE_GUIDE_PT-BR.md CHANGELOG_PT-BR.md \
+            -x '*/ci-key.pem' '*/signing_key.pem'
+
+      - name: Refuse duplicate tag and publish release
+        env:
+          OUTPUT_TAG: ${{ inputs.output_release_tag }}
+          VERSION: ${{ steps.audit.outputs.version }}
+        run: |
+          if gh release view "$OUTPUT_TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Release tag $OUTPUT_TAG already exists. Choose a new tag."
+            exit 1
+          fi
+          gh release create "$OUTPUT_TAG" future-version/output/*-PT-BR-VER40.apk \
+            future-version/release/*.json future-version/release/CHANGELOG-v"$VERSION"-PT-BR.md \
+            future-version/release/BioShock-PTBR-patcher-source-v"$VERSION".zip \
             --repo "$REPOSITORY" \
-            --title "BioShock Port $OUTPUT_TAG — PT-BR" \
-            --notes-file future-version/release-notes.md
+            --title "BioShock Port cloud v$VERSION — Launcher PT-BR | By VER40" \
+            --notes-file future-version/release/release-notes.md

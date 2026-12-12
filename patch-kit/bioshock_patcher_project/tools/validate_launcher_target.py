@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed check that audited APKs match the pinned launcher baseline."""
+"""Legacy 0.9.34 pinned-baseline validator; not used by the universal update workflow."""
 import argparse, json, sys
 from pathlib import Path
 def main():

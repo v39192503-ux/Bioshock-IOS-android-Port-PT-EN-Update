@@ -29,7 +29,7 @@ def main(apk):
         ro = safety.risky_strings(zo.read(n), list(O.strs)); rn = safety.risky_strings(z.read(n), list(N.strs))
         check('%s: strings used by logic unchanged' % n, set(ro) == set(rn) and all(k in N.strs for k in ro))
     mi = axml.manifest_info(z.read('AndroidManifest.xml')); mo = axml.manifest_info(zo.read('AndroidManifest.xml'))
-    check('versionName/package unchanged', (mi['versionName'], mi['package']) == (mo['versionName'], mo['package']))
+    check('package/versionName/versionCode unchanged', tuple(mi.get(k) for k in ('package','versionName','versionCode','versionCodeMajor')) == tuple(mo.get(k) for k in ('package','versionName','versionCode','versionCodeMajor')))
     print('labels:', sorted(set(mo['labels'])), '->', sorted(set(mi['labels'])))
     sys.exit(0 if ok else 1)
 

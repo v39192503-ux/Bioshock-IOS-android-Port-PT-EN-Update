@@ -2,6 +2,31 @@
 
 Este arquivo é cumulativo. Em cada atualização, adicionar uma nova seção no topo e preservar todas as versões anteriores. Os mesmos dados devem aparecer nas notas da GitHub Release.
 
+## Ferramenta de tradução universal — 2026-12-12
+
+### Melhorias do patcher
+- Removida a dependência de uma baseline fixa de SHA-256/versionName no workflow de atualização.
+- Criado validador de par que identifica e exige ARM32 + ARM64 da mesma versão do BioShock Port.
+- Auditoria ampliada para textos do DEX, resources.arsc e XMLs binários compatíveis em res/.
+- Criado fluxo opcional de tradução automática de strings seguras via API OpenAI-compatible.
+- Adicionada validação de cobertura: nenhuma string segura pendente permite publicação.
+- Mantidos bloqueios para strings ligadas à lógica, identificadores, comandos e diagnósticos.
+- Workflow preparado para atualizar glossário versionado, changelog, relatórios e Release conjunta.
+
+### Configuração necessária
+- Secret GitHub Actions: BIOSHOCK_TRANSLATION_API_KEY (quando houver strings novas seguras).
+- Secret de assinatura existente: BIOSHOCK_SIGNING_KEY_B64.
+- O uso da API de tradução pode gerar cobrança conforme provedor/modelo.
+
+### Teste técnico desta alteração
+- Auditoria real dos APKs BioShock Port v0.9.55 ARM32 e ARM64: executada.
+- Detecção de package, versão e ABI: PASS para o par v0.9.55.
+- Teste de reescrita dos pools de resources.arsc: executado nas duas variantes.
+- Teste completo de assinatura/build via GitHub Actions: pendente de execução após o commit.
+- Teste de instalação em aparelho: não realizado.
+
+---
+
 ## BioShock Port cloud v0.9.55 — PT-BR
 
 ### Publicação

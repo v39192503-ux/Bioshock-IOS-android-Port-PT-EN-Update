@@ -152,13 +152,18 @@ Para cada atualização, entregue:
 - Declaração informando que o teste em aparelho foi ou não executado.
 
 
-## Baseline version pinned: BioShock launcher 0.9.34
+## Fluxo universal atualizado
 
-The published PT-BR patch is specifically based on the original upstream launcher 0.9.34 (package com.bioshockport.cloud). Exact source APK SHA-256 values and ABIs are recorded in data/launcher_version.json. The version-specific glossary is data/translations_ptbr_v0_9_34.json (118 entries); with cumulative glossaries, the patcher applied 710 translations to each APK.
+O workflow atual valida o par de APKs pela versão e ABI detectadas, sem fixar hash ou versionName de uma versão antiga. Use:
 
-Before patching, audit the original APKs and validate the baseline:
+```bash
+python tools/prepare_future_update.py input/*.apk --outdir audit
+python tools/validate_apk_pair.py audit/*.inventory.json
+python tools/auto_translate_candidates.py --candidate-files audit/*.untranslated.json --version VERSION_DETECTADA
+python tools/prepare_future_update.py input/*.apk --outdir audit-final
+python tools/check_translation_coverage.py audit-final/*.untranslated.json
+```
 
-    python tools/prepare_future_update.py input/*.apk --outdir audit
-    python tools/validate_launcher_target.py audit/*.inventory.json
+A etapa de tradução automática precisa do secret `BIOSHOCK_TRANSLATION_API_KEY` no GitHub Actions quando existirem novas strings seguras. A IA traduz somente textos não protegidos; entradas marcadas como risky permanecem intactas. O patcher aplica glossários nos DEX, resources.arsc e XMLs binários compatíveis em res/. Se a estrutura mudar, o processo para e exige adaptação/testes antes de publicar.
 
-The validator deliberately fails if launcher version, package, ABI, or source APK hash differs. Do not bypass it for a new upstream release. For a future launcher version, inspect the new APKs, create translations_ptbr_vX_Y_Z.json, update data/config.json, then update data/launcher_version.json with the new version, source APK names, SHA-256 values, and ABIs. Add reviewed translations only; preserve older versioned dictionaries. Run all self-tests and verify both APKs before publishing.
+A tradução automática por API pode gerar cobrança. Nunca colocar a chave de API ou a chave privada de assinatura no repositório, no APK ou no source ZIP.

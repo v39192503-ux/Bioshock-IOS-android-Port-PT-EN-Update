@@ -36,15 +36,19 @@ future-version/
 - Adicionar novas traduções em JSON versionado (translations_ptbr_vX_Y_Z.json), sem apagar glossários antigos; registrar o novo arquivo em data/config.json.
 - Se houver DEX/AXML desconhecido, falha de segurança, alteração de método ou verify_dex falhar, parar. Não forçar flags nem contornar testes.
 
-## Atualizar baseline
-A validação de versão-alvo pode rejeitar uma versão upstream diferente. Para atualizar:
-1. Auditar os dois APKs novos.
-2. Comparar inventários com a baseline anterior.
-3. Revisar menus novos e adicionar traduções confirmadas.
-4. Atualizar data/launcher_version.json com versão, nomes, SHA-256 e ABIs reais.
-5. Atualizar testes/regressões e revisar .github/workflows/bioshock-ptbr-update.yml.
-6. Manter todas as verificações; nunca desativar o validador só para o workflow passar.
-7. Se a estrutura mudou, implementar a menor alteração possível com teste de regressão.
+## Atualização universal e tradução automática
+O workflow atual é **BioShock PT-BR universal update**. Ele não deve fixar versionName nem SHA-256 dos APKs upstream. Para cada atualização:
+1. Receber exatamente dois APKs originais do mesmo lançamento.
+2. Auditar package, versionName, ARM32/ARM64, assinatura e bibliotecas.
+3. Descobrir textos novos no DEX, resources.arsc e XMLs binários em res/.
+4. Reutilizar o glossário cumulativo e traduzir automaticamente apenas candidatos seguros.
+5. Exigir zero strings seguras pendentes antes de gerar os APKs.
+6. Manter textos ligados à lógica, comandos, chaves, caminhos e diagnósticos protegidos.
+7. Se o formato DEX/AXML mudar ou qualquer teste falhar, interromper; nunca contornar verificações.
+
+A tradução de strings novas usa um endpoint OpenAI-compatible. Configurar em GitHub Settings → Secrets and variables → Actions o secret **BIOSHOCK_TRANSLATION_API_KEY**. Opcionalmente, definir as variables BIOSHOCK_TRANSLATION_API_URL e BIOSHOCK_TRANSLATION_MODEL. A API pode gerar cobrança conforme o provedor/modelo. Sem chave, atualizações que não tenham strings novas ainda podem passar; se houver texto novo seguro, o workflow falha sem publicar APK incompleto.
+
+A palavra “universal” significa adaptável a novas versões do mesmo BioShock Port e às estruturas suportadas, não a qualquer APK ou formato DEX futuro. O workflow exige ambos os APKs e atualiza o glossário versionado e o CHANGELOG_PT-BR.md.
 
 ## Assinatura: requisito crítico
 Certificado estável esperado (SHA-256):
@@ -76,7 +80,7 @@ Criar uma Release própria por versão, tag vX.Y.Z-ptbr. Conferir se a tag já e
 
 Cada Release deve conter APK ARM32 PT-BR, APK ARM64 PT-BR, changelog PT-BR, inventários e relatórios individuais, source público atualizado sem chave privada, hashes SHA-256 e informação honesta sobre teste em aparelho.
 
-O workflow existente é Actions → BioShock PT-BR update → Run workflow. Ele espera uma Release temporária com exatamente os dois APKs originais e uma tag de saída. Ler o YAML antes de executar e confirmar que aceita a baseline nova. Só considerar concluído após todos os checks e assets serem verificados.
+O workflow existente é Actions → BioShock PT-BR universal update → Run workflow. Ele espera uma Release temporária com exatamente os dois APKs originais e uma tag de saída. Ler o YAML antes de executar e confirmar que aceita a baseline nova. Só considerar concluído após todos os checks e assets serem verificados.
 
 ## Modelo obrigatório de changelog
 Manter CHANGELOG_PT-BR.md cumulativo na raiz, adicionando a versão mais nova no topo sem apagar histórico. Usar as mesmas notas na Release.

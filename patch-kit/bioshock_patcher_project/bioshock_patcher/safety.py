@@ -50,13 +50,37 @@ def risky_strings(dex_bytes, keys, look=10):
                 break
     return {k: sorted(v) for k, v in out.items()}
 
+NON_UI_MARKERS = re.compile(
+    r'(?i)(crash report|log\.txt|native crash|java crash|not recorded before|reason |'
+    r'the app was updated|frozen by the system|stopped by|stopped it|something it depends on stopped|the app closed itself|closed by the user|ended by the system|destroyed by android|permission was changed|failed to start|not responding|no earlier run recorded|s ago, using|in the background|in front|'
+    r'low memory|pss|rss|android\.intent\.|android\.permission\.|android\.settings\.|'
+    r'\[input\]|input recording|iso-8859|yyyy-|mm/dd/yyyy|startcolor|endcolor|'
+    r'keyboardhidden|screenlayout|smallestscreensize|layoutdirection|colormode|'
+    r'grammaticalgender|fontweightadjustment|fontscale|insetleft|insetright|insettop|insetbottom|'
+    r'catalog\.bdc|bulkcontent|shockgame\.u|== java error ==|== no log|^port: |^\s*\(api |^\s*\(64-bit\)|^\s*\(32-bit\)|^open $|, android $|screen made|settings changed since then|made anew by android|closed \(finishing|by android or the user|^thread |^app |^app \?|phone: |to the end \( |touches\)|was recorded from the save|this load is|it won.t follow the route|# length |touches over|from the next load|^no log$)'
+)
+
+NON_UI_EXTRA = re.compile(r'(?i)(times in this app; the last one|, 64-bit$|, 32-bit$|to the end \()')
+
 def looks_like_identifier(s):
-    """Strings with no space and no uppercase-sentence shape are keys / names, not UI text."""
-    if ' ' in s: return False
-    return bool(re.match(r'^[a-z0-9_.:/\\$\-#@%]+$', s)) or '/' in s or s.endswith(('.png', '.json', '.txt', '.ini', '.zip'))
+    """Conservative guard for code tokens, device IDs, key names and diagnostics."""
+    if not isinstance(s, str) or not s:
+        return True
+    if NON_UI_MARKERS.search(s) or NON_UI_EXTRA.search(s):
+        return True
+    if any(ch in s for ch in ('<', '>', '|', '\\', '{', '}', '[', ']')) or '/' in s or '_' in s:
+        return True
+    if s.endswith(('.png', '.json', '.txt', '.ini', '.zip', '.xml', '.bdc', '.u')):
+        return True
+    if not re.search(r'\s', s):
+        if re.match(r'^[a-z0-9_.:/\\$\-#@%]+$', s): return True
+        if re.search(r'[a-z][A-Z]', s): return True
+        if re.search(r'\d', s): return True
+        if s.isupper() and len(s) > 1: return True
+    return False
 
 def format_spec_signature(s):
-    return sorted(re.findall(r'%(?:\d+\$)?[-#+0(]*\d*(?:\.\d+)?[sdfxXcnb%]', s))
+    return re.findall(r'%(?:\d+\$)?[-#+0(]*\d*(?:\.\d+)?[sdfxXcnb%]', s)
 
 def protected_indices(dex_bytes, launcher_prefix):
     """String indices that must never be rewritten in this dex:

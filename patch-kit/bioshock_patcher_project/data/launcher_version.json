@@ -16,5 +16,6 @@
       "sha256": "43a3c455ff6d59c3b8cfa67f2e4b33c70524fdffda2afad3118ab9a942809c8a"
     }
   },
-  "notes": "Pinned baseline for the PT-BR launcher patch. Future upstream launcher releases must be audited and given a new versioned translation JSON and updated manifest before release."
+  "notes": "Legacy 0.9.34 reference retained for audit/history. The universal workflow no longer pins launcher_version, source APK SHA-256, or a single upstream release; it validates the incoming ARM32+ARM64 pair dynamically. Keep this file as historical metadata only.",
+  "baseline_status": "historical_reference_only"
 }

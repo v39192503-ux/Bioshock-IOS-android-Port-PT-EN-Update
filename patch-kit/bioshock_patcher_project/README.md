@@ -1,7 +1,6 @@
 # BioShock Port Patcher — launcher em PT-BR, nome do app e assinatura fixa
 
-Ferramenta em Python puro (sem Android SDK, sem apktool) que pega o APK de **qualquer versão** do
-BioShock Port (32 ou 64 bits) e gera um APK novo com:
+Ferramenta em Python puro (sem Android SDK, sem apktool) que processa APKs ARM32 e ARM64 de novas versões do mesmo BioShock Port, desde que package e formatos internos sejam compatíveis, e gera APKs novos com:
 
 1. **Launcher traduzido para PT-BR** (menus, gráficos, texturas HD, controles, salvamentos, cheats...).
 2. **Nome do app corrigido** (`BioShock Port (cloud)` → `BioShock`).
@@ -19,17 +18,24 @@ Saída: `out/<nome>-PT-BR.apk` + `out/reports/<nome>.report.json` (o que foi tra
 Outros comandos: `inspect`, `untranslated`, `extract-translations`, `check-sig`, `init-key`
 (veja `python3 patch_apk.py --help`).
 
-## Para uma versão nova (fluxo recomendado)
-1. `python3 patch_apk.py patch NOVO.apk --outdir out` — já aplica tudo o que existe.
-2. `python3 patch_apk.py untranslated NOVO.apk --out novos.json` — lista textos de interface que
-   ainda não têm tradução. Entradas com `"risky"` preenchido **nunca** devem ser traduzidas.
-3. Traduza só frases de interface para `data/translations_ptbr_vX_Y_Z.json` (formato
-   `{"texto em inglês": "tradução"}`) e adicione o arquivo em `translation_files` no `data/config.json`.
-4. Rode o passo 1 de novo e depois `tests/selftest.py`.
+## Atualização universal (novas versões do BioShock Port)
+O patcher reutiliza os glossários cumulativos e identifica a versão/ABI diretamente nos APKs. O workflow GitHub Actions `BioShock PT-BR universal update`:
+
+1. Exige um par ARM32 + ARM64 da mesma versão e pacote.
+2. Audita DEX, resources.arsc e XMLs binários em res/.
+3. Detecta strings novas ainda não traduzidas.
+4. Usa o secret `BIOSHOCK_TRANSLATION_API_KEY` para traduzir candidatos seguros por endpoint OpenAI-compatible.
+5. Valida placeholders, espaços, quebras de linha, aspas e parênteses.
+6. Reaudita e bloqueia a publicação se ainda houver strings seguras sem tradução.
+7. Aplica o glossário nos dois APKs, executa os self-tests, confere assinatura e bibliotecas nativas.
+8. Atualiza o JSON versionado, o changelog e publica os dois APKs juntos.
+
+Configure o secret em GitHub → Settings → Secrets and variables → Actions. Opcionalmente, configure as variables `BIOSHOCK_TRANSLATION_API_URL` e `BIOSHOCK_TRANSLATION_MODEL`. O uso da API pode ter custo. Sem o secret, uma atualização sem strings novas ainda pode passar; se surgirem novas strings seguras, o workflow para sem publicar uma tradução parcial.
+
+“Universal” significa adaptável a novas versões deste BioShock Port enquanto package e formatos internos forem compatíveis. DEX/AXML desconhecido, ABI inesperada ou falha de verificação interrompe o processo com segurança; não se deve forçar o patch.
 
 ## Como a tradução fica segura (não mexe nas configurações)
-- Só troca o **conteúdo de textos de interface** dentro do `.dex`. Classes, métodos, chaves de
-  configuração (`hud_upscale`, `pad_map`...) e código nativo não mudam.
+- Só altera o **conteúdo de strings de interface** em DEX, `resources.arsc` e XMLs binários compatíveis em `res/`. Classes, métodos, chaves de configuração (`hud_upscale`, `pad_map`...) e código nativo não mudam.
 - Antes de traduzir, cada texto passa por filtros:
   - lista `never_translate` (nomes de idiomas, `Off`, `OK`, comandos do console como `Fly`/`Walk`, tecla `Delete`);
   - texto parecido com identificador/chave/arquivo/URL é ignorado;
@@ -41,7 +47,7 @@ Outros comandos: `inspect`, `untranslated`, `extract-translations`, `check-sig`,
 - Depois de gerar, `verify_dex` reabre o arquivo e compara cada método, instrução e tabela com o original.
 
 ## Assinatura (importante)
-- A chave está em `signing/signing_key.pem` + `signing_cert.pem`. **Faça backup e nunca gere outra.**
+- A chave privada original precisa ser mantida em backup seguro e fornecida ao workflow pelo secret `BIOSHOCK_SIGNING_KEY_B64`; ela não fica no source público. O certificado público está em `signing/signing_cert.pem`. **Nunca gere outra chave numa atualização normal.**
   Chave diferente = Android recusa atualizar por cima (precisa desinstalar).
 - Esquema v2 (minSdk 29 no port, então v1 não é necessário). Se um dia `minSdk < 24`, o aviso aparece.
 - `init-key` recusa sobrescrever uma chave existente.

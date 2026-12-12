@@ -1,70 +1,48 @@
-# Prompt operacional para outra IA — atualização BioShock Port PT-BR
+# Patcher adaptável — BioShock Port PT-BR
 
-Você recebeu um source específico do BioShock Port. Sua tarefa é atualizar os APKs originais fornecidos pelo usuário, traduzindo o launcher/port para PT-BR e preservando a assinatura do projeto.
+## Objetivo
+O patcher mantém um glossário cumulativo e aplica traduções seguras nas duas arquiteturas do launcher BioShock Port. O fluxo não deve ficar preso a um SHA-256 ou versionName específico: cada atualização é identificada pelos próprios APKs, desde que o pacote e as estruturas sejam compatíveis.
 
-## Antes de editar
+## O que é automático
+1. Recebe exatamente dois APKs originais.
+2. Analisa package, versionName, assinatura, DEX, ABIs e bibliotecas nativas.
+3. Confirma que os arquivos pertencem à mesma versão e são ARM32 + ARM64.
+4. Descobre strings ainda não traduzidas no DEX do launcher, resources.arsc e XMLs binários de res.
+5. Reutiliza todo o glossário cumulativo.
+6. Traduz novas strings seguras usando um endpoint OpenAI-compatible quando configurado.
+7. Valida placeholders, quebras de linha, espaços, aspas e parênteses.
+8. Aplica a tradução nos dois APKs e executa testes, assinatura e comparação das bibliotecas.
+9. Atualiza o glossário versionado e o CHANGELOG_PT-BR.md.
+10. Publica APKs, relatórios e source público juntos.
 
-Leia `SOURCE_README_PT-BR.md`, `FUTURE_UPDATE_GUIDE_PT-BR.md`, `AI_INSTRUCTIONS.md` e `README.md`. Instale `requirements.txt`. Nunca altere o APK original.
+## Configuração da tradução automática
+No GitHub, abrir Settings → Secrets and variables → Actions e criar o secret:
+- BIOSHOCK_TRANSLATION_API_KEY: chave de API do provedor compatível com OpenAI.
 
-Execute `tools/prepare_future_update.py` em todos os APKs e leia os inventários antes de aplicar qualquer alteração. Não presuma ABI, versão, package ou compatibilidade pelo nome do arquivo.
+Opcionalmente, criar Actions Variables:
+- BIOSHOCK_TRANSLATION_API_URL: endpoint /v1/chat/completions, se usar provedor compatível.
+- BIOSHOCK_TRANSLATION_MODEL: modelo de tradução desejado. O padrão do script é gpt-4o-mini.
 
-## Regras obrigatórias
+A chave é lida somente pelo GitHub Actions; não é gravada no repositório nem nos APKs. O uso da API pode gerar cobrança no provedor, conforme a conta e o modelo. Não inserir a chave no chat, em arquivos do repositório ou no source ZIP.
 
-- Use a chave existente em `signing/signing_key.pem`; não gere outra.
-- Preserve package name, versionCode, versionName original além do rótulo documentado, minSdk, targetSdk, ABI e `lib/*.so`.
-- Traduza somente strings visíveis do launcher/port.
-- Não traduza chaves de configuração, comandos, cheats, nomes de arquivos, diretórios, intents, permissões, extensões, formatos, nomes de dispositivos ou textos de diagnóstico.
-- Não force strings rejeitadas pela análise de segurança.
-- Preserve placeholders, escapes, espaços, pontuação e fragmentos concatenados.
-- Não use apktool, recompilação do projeto ou edição manual de smali sem documentar uma incompatibilidade real do patcher.
+Se não houver strings novas, o workflow não precisa chamar a API. Se houver strings seguras novas e a chave não estiver configurada, o workflow para sem publicar APK parcialmente traduzido.
 
-## Fluxo de execução
+## Segurança e cobertura
+- Entradas marcadas como risky ou ligadas à lógica não são traduzidas automaticamente.
+- Os pares de tradução precisam preservar placeholders, novas linhas, espaços de borda, aspas e parênteses.
+- O workflow exige zero strings seguras pendentes antes de assinar/publicar.
+- Strings protegidas permanecem intactas e são listadas no relatório para revisão.
+- DEX desconhecido, XML não suportado, package inesperado, ABI ausente, versões divergentes ou falha de assinatura interrompem o processo.
+- "Universal" significa adaptável às novas versões do mesmo BioShock Port e às estruturas suportadas; não significa patch binário garantido para qualquer app ou qualquer formato futuro.
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 tools/prepare_future_update.py input/*.apk --outdir audit
-python3 patch_apk.py inspect input/NOVO.apk
-python3 patch_apk.py untranslated input/NOVO.apk --out audit/NOVO.untranslated.json
-```
+## Assinatura
+O certificado estável do projeto deve continuar com SHA-256:
+aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50
 
-Classifique os candidatos. Crie um novo arquivo como `data/translations_ptbr_vX_Y_Z.json` somente para textos visíveis confirmados. Inclua-o no final de `data/config.json`. Em seguida execute:
+O workflow precisa do secret BIOSHOCK_SIGNING_KEY_B64 com a chave privada original. Nunca gerar outra chave numa atualização normal. Nunca publicar a chave privada.
 
-```bash
-python3 patch_apk.py patch input/*.apk --outdir output
-python3 tests/selftest.py input/NOVO-64bit.apk
-python3 tests/selftest.py input/NOVO-32bit.apk
-python3 patch_apk.py check-sig output/NOVO-64bit-PT-BR.apk
-python3 patch_apk.py check-sig output/NOVO-32bit-PT-BR.apk
-```
+## Execução
+GitHub Actions → BioShock PT-BR universal update → Run workflow.
+Informar a tag temporária com os dois APKs originais e uma tag nova para a Release final.
 
-Todas as linhas do `selftest.py` precisam mostrar `PASS`. Leia cada relatório JSON e explique qualquer item pulado no changelog.
-
-## Falhas que exigem parada
-
-Pare e informe a incompatibilidade se ocorrer qualquer uma destas situações:
-
-- DEX com versão/seção não suportada.
-- Falha em `verify_dex`.
-- Métodos ou tipos diferentes dos originais.
-- Biblioteca nativa alterada.
-- Assinatura diferente da chave do projeto.
-- APK final maior que o original quando a operação exigir tamanho compatível.
-- Texto visual novo não distinguível de uma chave usada pela lógica.
-
-Não remova conteúdo do APK e não use `allow_translate` sem evidência no bytecode e teste de regressão.
-
-## Resultado final
-
-Entregue os APKs separados por ABI, os inventários, relatórios, JSON de traduções, changelog, hashes e o source público. Nunca coloque `signing_key.pem` em um repositório público. Informe claramente se houve apenas validação estática ou teste real em aparelho.
-
-
-## Baseline version pinned: BioShock launcher 0.9.34
-
-The published PT-BR patch is specifically based on the original upstream launcher 0.9.34 (package com.bioshockport.cloud). Exact source APK SHA-256 values and ABIs are recorded in data/launcher_version.json. The version-specific glossary is data/translations_ptbr_v0_9_34.json (118 entries); with cumulative glossaries, the patcher applied 710 translations to each APK.
-
-Before patching, audit the original APKs and validate the baseline:
-
-    python tools/prepare_future_update.py input/*.apk --outdir audit
-    python tools/validate_launcher_target.py audit/*.inventory.json
-
-The validator deliberately fails if launcher version, package, ABI, or source APK hash differs. Do not bypass it for a new upstream release. For a future launcher version, inspect the new APKs, create translations_ptbr_vX_Y_Z.json, update data/config.json, then update data/launcher_version.json with the new version, source APK names, SHA-256 values, and ABIs. Add reviewed translations only; preserve older versioned dictionaries. Run all self-tests and verify both APKs before publishing.
+A publicação só é concluída depois que ARM32 e ARM64 passam pelos testes e aparecem juntos na Release.

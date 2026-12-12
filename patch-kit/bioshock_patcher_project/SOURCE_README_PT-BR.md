@@ -1,68 +1,46 @@
-# BioShock Port — Source Code do Patch PT-BR
+# BioShock Port — Source do patch PT-BR universal
 
-Este diretório contém o patcher universal usado para atualizar APKs do BioShock Port sem modificar o código nativo do jogo. Ele trabalha diretamente nos arquivos DEX, no AndroidManifest.xml e na tabela de recursos do APK.
+Este source contém o patcher do launcher do BioShock Port e os glossários cumulativos em português brasileiro. Ele foi preparado para receber futuras versões do mesmo port e processar as variantes ARM32 e ARM64 juntas.
 
-## O que este source faz
+## O que o patcher traduz
+- Strings de interface no DEX das classes do launcher.
+- Strings seguras em resources.arsc.
+- Strings seguras em XMLs binários compatíveis dentro de res/.
 
-O patcher localiza textos da interface do launcher/port e aplica português brasileiro quando o idioma do Android começa com `pt`. Para outros idiomas, o texto original em inglês é mantido. O escopo inclui `LauncherActivity`, `BioShockActivity`, `QuickMenu`, telas de salvamentos, gráficos, Texturas HD, controles, HUD, cheats e reinicialização.
+O patcher não deve modificar comandos, identificadores, nomes de arquivos, intents, permissões, configurações, logs técnicos, métodos DEX ou bibliotecas nativas. Textos ligados à lógica e candidatos marcados como risky permanecem intactos.
 
-Os métodos, tipos, nomes de arquivos, chaves de configuração, comandos do console, bibliotecas `lib/*.so`, package name, versionCode, minSdk, targetSdk e ABI são preservados. A assinatura é aplicada novamente com a chave fixa do projeto.
+## Atualização automática pelo GitHub Actions
+Use **Actions → BioShock PT-BR universal update → Run workflow**. Informe:
+- Tag de uma Release temporária com exatamente os dois APKs originais da mesma versão.
+- Uma tag nova para a Release PT-BR.
 
-## Correção adicional v0.8.1
+O workflow identifica package, versionName, versionCode, ARM32/ARM64 e bibliotecas diretamente nos APKs. Não existe mais uma trava por SHA-256/versionName antigo. Estruturas DEX/AXML desconhecidas, recursos não suportados ou qualquer falha de segurança interrompem a publicação.
 
-O arquivo `data/translations_ptbr_fix_v0_8_1.json` foi adicionado depois de uma auditoria específica da interface da v0.8.1. Ele cobre variantes que não estavam no glossário anterior, como `Start`, `START`, `STARTING`, `play`, `RESTART`, `Default`, `Loaded`, `HUD layout`, `Sharper HUD: sharpness` e `← BACK`.
+## Tradução de textos novos
+Quando aparecem strings novas e seguras, o workflow usa um endpoint OpenAI-compatible. Configure em GitHub Settings → Secrets and variables → Actions:
+- Secret BIOSHOCK_TRANSLATION_API_KEY.
+- Opcional: variables BIOSHOCK_TRANSLATION_API_URL e BIOSHOCK_TRANSLATION_MODEL.
 
-O patcher possui filtros de segurança. Por isso, tokens como `start`, `play`, `Native`, `AutoSave` e `Deleted` podem ser recusados quando também são usados como identificadores, chaves, nomes de arquivo ou comandos internos. Isso é intencional e evita quebrar o aplicativo. As frases visíveis do botão, como `Start the game`, são tratadas pelo glossário principal.
+A API pode gerar cobrança conforme o provedor/modelo. Sem a chave, uma versão sem novas strings seguras ainda pode ser processada; se surgirem strings seguras novas, a Release não será publicada parcialmente.
 
-## Como aplicar em uma nova atualização
+O glossário novo é salvo em JSON versionado e registrado em data/config.json. Placeholders, ordem dos placeholders, quebras de linha, espaços nas pontas, aspas e parênteses são validados antes de aceitar a tradução.
 
-Instale Python 3.8 ou superior e a dependência `cryptography`:
-
-```bash
-python3 -m pip install -r requirements.txt
-```
-
-Coloque o APK original novo em uma pasta de entrada e execute:
-
-```bash
-python3 patch_apk.py inspect caminho/NOVO.apk
-python3 patch_apk.py untranslated caminho/NOVO.apk --out untranslated.json
-python3 patch_apk.py patch caminho/NOVO.apk --outdir out
-python3 tests/selftest.py caminho/NOVO.apk
-```
-
-Para duas arquiteturas:
-
-```bash
-python3 patch_apk.py patch \
-  caminho/BioShock-64bit.apk \
-  caminho/BioShock-32bit.apk \
-  --outdir out
-```
-
-O arquivo `data/config.json` já inclui todos os glossários, inclusive a correção da v0.8.1. Para uma atualização futura, não remova os arquivos anteriores. Adicione um novo JSON de correções e inclua-o no fim de `translation_files`.
-
-## Assinatura e atualização por cima
-
-Para o Android aceitar uma atualização por cima, o APK novo precisa usar exatamente a mesma chave privada e o mesmo certificado. Os APKs deste pacote usam o certificado SHA-256:
+## Assinatura e dados privados
+O certificado estável do projeto tem SHA-256:
 
 ```text
 aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50
 ```
 
-Nunca execute `init-key` em uma cópia que já contém a chave do projeto. Isso criaria uma chave diferente e impediria a atualização por cima. Faça backup dos arquivos em `signing/` e mantenha a chave privada fora de repositórios públicos. Se a chave privada for perdida, não será possível manter a atualização direta; será necessário desinstalar a versão anterior.
+Para manter atualização por cima, o GitHub Actions precisa do secret BIOSHOCK_SIGNING_KEY_B64 com a chave privada original. A chave privada não faz parte deste source público e nunca deve ser enviada ao GitHub, ao ZIP público ou ao APK. Nunca gerar uma chave nova numa atualização normal.
 
-## Verificações obrigatórias
+## Verificações
+Antes de publicar, o workflow:
+- Exige o par ARM32 + ARM64 da mesma versão.
+- Exige zero strings seguras pendentes.
+- Executa self-tests independentes nas duas variantes.
+- Verifica assinatura v2 com o certificado estável.
+- Confirma que as bibliotecas nativas permanecem idênticas.
+- Gera inventários, relatórios, hashes e changelog.
 
-Antes de distribuir uma nova build, execute:
-
-```bash
-python3 patch_apk.py check-sig out/ARQUIVO-PT-BR.apk
-python3 tests/selftest.py caminho/ORIGINAL.apk
-```
-
-O teste confirma ZIP íntegro, assinatura v2, alinhamento das entradas, preservação das bibliotecas nativas, equivalência de métodos e tipos, preservação das strings usadas pela lógica e manutenção do package name/versionName.
-
-## Limitações
-
-A validação é estática e não substitui teste em aparelho Android. Faça backup dos salvamentos antes de trocar a instalação. Relatórios de crash, categorias técnicas, nomes de dispositivos, comandos de cheat, teclas e outros identificadores podem continuar em inglês de propósito.
+O teste automatizado não substitui a instalação e execução em um aparelho Android. A Release deve informar honestamente se o teste em aparelho foi realizado.

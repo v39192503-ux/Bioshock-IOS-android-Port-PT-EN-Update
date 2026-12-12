@@ -14,6 +14,7 @@ import argparse, json, os, sys, zipfile, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from bioshock_patcher import dexio, axml, apkio, translate
+from bioshock_patcher.safety import protected_indices
 
 def P(rel): return rel if os.path.isabs(rel) else os.path.join(HERE, rel)
 
@@ -84,10 +85,34 @@ def patch_one(src, dst, cfg, table, key, cert, report_dir):
         replace[n] = new; stats['dex'][n] = len(changed)
     man = z.read('AndroidManifest.xml'); arsc = z.read('resources.arsc')
     lab = cfg.get('label_replacements', {})
-    man2, c1 = axml.patch_axml(man, lab); arsc2, c2 = axml.patch_arsc(arsc, lab)
+    man2, c1 = axml.patch_axml(man, lab)
+    # Resource strings are translated only after the same format/logic safety filters.
+    protected_texts = set()
+    for raw in blobs.values():
+        D = dexio.Dex(raw)
+        for idx in protected_indices(raw, cfg.get('launcher_class_prefix', 'Lcom/bioshockport/')):
+            if idx < len(D.strs):
+                protected_texts.add(D.strs[idx])
+    resource_table = {k: v for k, v in usable.items() if k not in protected_texts}
+    resource_replacements = dict(resource_table); resource_replacements.update(lab)
+    arsc2, c2 = axml.patch_arsc(arsc, resource_replacements)
     replace['AndroidManifest.xml'] = man2; replace['resources.arsc'] = arsc2
-    mi = axml.manifest_info(man2); stats['labels_after'] = sorted(set(mi['labels'])); stats['versionName'] = mi['versionName']
-    stats['label_strings_replaced'] = {'manifest': c1, 'arsc': c2}
+    resource_xml_changed = {}
+    for resource_name in z.namelist():
+        if not (resource_name.startswith('res/') and resource_name.endswith('.xml')):
+            continue
+        try:
+            original_xml = z.read(resource_name)
+            patched_xml, changed_count = axml.patch_axml(original_xml, resource_table)
+            if changed_count:
+                replace[resource_name] = patched_xml
+                resource_xml_changed[resource_name] = changed_count
+        except Exception:
+            # Unknown or styled XML pools are left byte-for-byte untouched.
+            continue
+    mi = axml.manifest_info(man2); stats['labels_after'] = sorted(set(mi['labels'])); stats['versionName'] = mi['versionName']; stats['versionCode'] = mi.get('versionCode'); stats['versionCodeMajor'] = mi.get('versionCodeMajor')
+    stats['resource_strings_replaced'] = {'manifest_labels': c1, 'resources_arsc': c2}
+    stats['resource_xml_strings_replaced'] = resource_xml_changed
     if (mi['minSdk'] or 0) < 24: print('WARNING: minSdk < 24 - v2-only signing may not install on old Android; add v1 signing.')
     entries = apkio.rebuild_apk(src, replace)
     local, cd, n = apkio.build_zip(entries)

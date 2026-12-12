@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import sys
 import zipfile
+import struct
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
@@ -44,7 +45,29 @@ def prepare(apk: Path, outdir: Path) -> None:
             for name in sorted(z.namelist())
             if name.startswith("lib/") and name.endswith(".so")
         }
-        candidates = translate.untranslated_candidates(blobs, table, cfg)
+        extra_strings = []
+        resource_table_scan_error = None
+        try:
+            resource_blob = z.read("resources.arsc")
+            resource_pool = struct.unpack_from('<HHIIIIII', resource_blob, 12)
+            if resource_pool[0] != 1 or resource_pool[4] != 0:
+                raise ValueError("unsupported or styled resources.arsc string pool")
+            extra_strings.extend((value, "resources.arsc") for value in axml.read_pool(resource_blob, 12))
+        except Exception as exc:
+            resource_table_scan_error = str(exc)
+        skipped_resource_xml = []
+        for resource_name in sorted(n for n in z.namelist() if n.startswith("res/") and n.endswith(".xml")):
+            try:
+                xml_blob = z.read(resource_name)
+                pool = struct.unpack_from('<HHIIIIII', xml_blob, 8)
+                if pool[0] != 1 or pool[4] != 0:
+                    skipped_resource_xml.append(resource_name)
+                    continue
+                extra_strings.extend((value, resource_name) for value in axml.read_pool(xml_blob, 8))
+            except Exception:
+                skipped_resource_xml.append(resource_name)
+                continue
+        candidates = translate.untranslated_candidates(blobs, table, cfg, extra_strings=extra_strings)
         report = {
             "source": str(apk.resolve()),
             "filename": apk.name,
@@ -56,6 +79,8 @@ def prepare(apk: Path, outdir: Path) -> None:
             "dex": dex_info,
             "translation_keys_loaded": len(table),
             "untranslated_candidates": len(candidates),
+            "resource_xml_skipped": skipped_resource_xml,
+            "resource_table_scan_error": resource_table_scan_error,
         }
     stem = apk.stem
     (outdir / f"{stem}.inventory.json").write_text(
