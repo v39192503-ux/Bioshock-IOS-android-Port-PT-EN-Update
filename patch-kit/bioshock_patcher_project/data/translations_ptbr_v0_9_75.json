@@ -1,0 +1,23 @@
+{
+  " bytes": " bytes",
+  " bytes (": " bytes (",
+  " bytes, ": " bytes, ",
+  " bytes, checksum right) after: ": " bytes, checksum correta) depois de: ",
+  " bytes, not ": " bytes, não ",
+  " bytes. A PC can check the package itself: 7-Zip, Test archive.": " bytes. Um PC pode verificar o pacote: 7-Zip, Testar arquivo.",
+  " isn't supported": " não é compatível",
+  " read again from its own header (": " lido novamente do próprio cabeçalho (",
+  "; read again straight from the package: ": "; lido novamente diretamente do pacote: ",
+  "compression method ": "método de compactação ",
+  "it came out ": "o resultado foi ",
+  "its checksum is wrong: the data is damaged": "a soma de verificação está incorreta: os dados estão danificados",
+  "its data doesn't end properly, after ": "os dados não terminam corretamente, após ",
+  "its data is damaged after ": "os dados estão danificados após ",
+  "no end-of-list record": "nenhum registro de fim da lista",
+  "no file header where the list says (": "nenhum cabeçalho de arquivo na posição indicada pela lista (",
+  "not in the package's list": "não consta na lista do pacote",
+  "the package ends inside it, after ": "o pacote termina dentro dele, após ",
+  "the package's list is out of range": "a lista do pacote está fora dos limites",
+  "unpack: ": "descompactar: ",
+  " compressed).\n\nThis usually means the copy to the phone didn't finish, or the download is damaged. Copy it again and check that its size on the phone matches the original: here it is ": " compactados).\n\nIsso geralmente significa que a cópia para o telefone não terminou ou que o download está danificado. Copie novamente e confira se o tamanho no telefone corresponde ao original: aqui é "
+}
