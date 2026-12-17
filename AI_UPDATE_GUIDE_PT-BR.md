@@ -143,3 +143,7 @@ Em toda atualização, sem exceção, atualizar `APK_ASSINATURA_E_HISTORICO_PT-B
 O fingerprint único e obrigatório em ARM32 e ARM64 e em todas as versões compatíveis é `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50`. A chave privada original é recuperada exclusivamente pelo secret GitHub Actions `BIOSHOCK_SIGNING_KEY_B64`. O certificado público serve apenas para verificar, não para assinar. Nunca criar outra chave para uma atualização normal. Se a assinatura dos dois APKs não corresponder exatamente ao fingerprint, interromper a publicação.
 
 A mesma assinatura é necessária para atualização sobre instalações existentes, mas não basta por si só: package e regras de versionCode também precisam permitir a atualização. Não re-assinar APKs upstream diretamente nem misturar variantes ARM32/ARM64 de versões diferentes.
+
+## Linha histórica de certificados — não misturar
+
+A auditoria retroativa das Releases confirmou a identidade atual `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50` em 26 APKs PT-BR de v0.7.97 a v0.9.76. Sete assets legados de v0.7.14/v0.7.15 usam o certificado anterior `9e92788a6fc7391ab83dcb09d9ec36a7e2045c19c7127d135b6914de5b458f9b`. Esses APKs antigos devem permanecer intactos: reassiná-los com o certificado atual impediria atualização por cima para quem tem a versão legada instalada. Todas as novas atualizações devem usar a identidade atual, em ambos os APKs. A igualdade do certificado não substitui a verificação de package e versionCode.

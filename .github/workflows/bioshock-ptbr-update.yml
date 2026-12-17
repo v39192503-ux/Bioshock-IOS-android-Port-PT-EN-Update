@@ -183,6 +183,12 @@ jobs:
               resource_summary.append(f"- {p.name}: resources.arsc={res.get('resources_arsc',0)}; res XML={sum(xml.values())}")
           hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in renamed}
           input_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/"input").glob("*.apk")}
+          manifest_lines=[]
+          for source_stem, inv in inventories.items():
+              m=inv["manifest"]
+              abis=sorted({n.split("/")[1] for n in inv["native_libraries"] if n.startswith("lib/") and len(n.split("/"))>2})
+              manifest_lines.append(f"- {source_stem}.apk: package={m.get('package')}; versionName={m.get('versionName')}; versionCode={m.get('versionCode')}; minSdk={m.get('minSdk')}; targetSdk={m.get('targetSdk')}; ABI={','.join(abis)}")
+          manifest_summary="\n".join(manifest_lines)
           cert_path=Path("patch-kit/bioshock_patcher_project/signing/signing_cert.pem")
           from cryptography import x509
           from cryptography.hazmat.primitives import hashes as crypto_hashes
@@ -248,6 +254,9 @@ jobs:
           - GitHub Actions secret usado para recuperar a chave privada: `BIOSHOCK_SIGNING_KEY_B64` (o valor nunca é publicado).
           - ARM32 e ARM64 foram verificados contra o mesmo certificado público.
           - Assinatura v2 validada pelo patcher; não foi gerada chave nova.
+
+          ## Metadados Android dos APKs originais
+          {manifest_summary}
 
           ## APKs originais recebidos
           {chr(10).join("- "+k+" — SHA-256: "+v for k,v in input_hashes.items())}

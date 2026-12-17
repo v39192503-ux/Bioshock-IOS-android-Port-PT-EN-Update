@@ -12,6 +12,13 @@
 - BioShock-Port-cloud-v0.9.76-64bit-PT-BR-VER40.apk
 - BioShock-Port-cloud-v0.9.76-32bit-PT-BR-VER40.apk
 
+### Metadados e assinatura
+- Package: `com.bioshockport.cloud`; versionName `0.9.76`; versionCode `976`.
+- ARM32: `armeabi-v7a`; ARM64: `arm64-v8a`.
+- Fingerprint SHA-256 comum aos dois APKs: `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50`.
+- Relatório detalhado: `ASSINATURA-v0.9.76-PT-BR.md` na Release.
+- Auditoria histórica: versões PT-BR de v0.7.97 a v0.9.76 mantêm a identidade atual; APKs legados v0.7.14/v0.7.15 usam certificado anterior e não foram alterados.
+
 ### Traduções aplicadas
 - BioShock-Port-cloud-v0.9.76-PT-BR.apk.report.json: 800 DEX strings
 - BioShock-Port-cloud-v0.9.76-64bit-PT-BR.apk.report.json: 800 DEX strings
