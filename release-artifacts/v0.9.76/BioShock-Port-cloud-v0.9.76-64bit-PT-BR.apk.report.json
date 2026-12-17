@@ -1,0 +1,82 @@
+{
+ "dex": {
+  "classes.dex": 0,
+  "classes2.dex": 0,
+  "classes3.dex": 800
+ },
+ "skipped": {
+  "never_translate list": [
+   "OK",
+   "Off",
+   "Español",
+   "Italiano",
+   "English",
+   "Français",
+   "Deutsch"
+  ],
+  "looks like an identifier/key": [
+   "HEALTH / EVE",
+   "PAUSE",
+   "MAP",
+   "TIMER",
+   "CROUCH",
+   "AMMO",
+   "Device and detail (widescreen / full screen)",
+   "Anti-aliasing (iPhone 5s / iPad Air detail)",
+   "Send log.txt",
+   "JUMP",
+   "Device / detail",
+   "Smoother edges at 5s / Air detail  ·  restarts",
+   "Screen / HUD",
+   "Tap the screen with three fingers at any time to open the port's menu.\n\nIt has the frame rate, the screen shape and resolution, the frame-rate meter, and \"Share log\" for when something goes wrong.\n\nWith a controller, the Back / View button opens it too.",
+   "Anti-aliasing changes when the game starts. Progress since your last save will be lost.\n\nIt only applies at the richer detail level (Device / detail: iPhone 5s or iPad Air).",
+   "RESUME",
+   "ON",
+   "OFF",
+   " The Release folder (with ShockGame.U) wasn't there, so your own weapons stay as they were.",
+   "there is no BulkContent folder with Catalog.bdc in it (the PC game's Content/BulkContent)",
+   "there is no Maps folder in it (the PC game's Content/Maps)",
+   "Use / interact",
+   "Use / pick up (the hand)",
+   "USE / PICK UP",
+   "Everything comes from your own Steam copy of BioShock: nothing is downloaded.\n\nON THIS PHONE (the easy way)\nCopy these folders from your PC to the phone, each inside its own parents as on the PC (simplest: the whole game folder), then Import from the PC game and pick the top folder.\n\nBioShock (2007), steamapps/common/Bioshock:\n  •  Content/Maps\n  •  Content/BulkContent\n  •  Builds/Release\nAbout 400 MB of textures, and about 30 MB of character models.\n\nBioShock Remastered, steamapps/common/BioShock Remastered:\n  •  ContentBaked/pc/Maps\n  •  ContentBaked/pc/BulkContent\n  •  Build/Final/BakedScripts/pc\nAbout 1.4 GB of textures at 1024 px, and about 75 MB of models (people, Big Daddies, hands, machines).\n\nWith both games, Remastered's textures are used, and the 2007 game's where Remastered repainted one. The pack is made at the Largest texture size set here (",
+   " px): change that first for another size. The copied folders can be deleted once the import is done.\n\nON YOUR PC (the 2007 game only)\n1. Export the PC textures with UE Viewer (export-all.bat).\n2. Run make-pack.py: it keeps the pictures that are larger than the iPhone's.\n3. Import the .pak here, or copy it to Android/data/",
+   "/files.\n\nEach picture is compared with the game's own before it's used, and one that doesn't match is left out.",
+   "Copy your PC BioShock folder (Steam: steamapps/common/Bioshock) to this phone, or at least its Maps and BulkContent folders (in Content) and Builds/Release, then pick the folder they are in.\n\nThe app reads the PC textures that are sharper than the iPhone's and makes a pack of them (about 400 MB for the 2007 game, a minute or two). It also takes the PC's more detailed models: the 2007 game's splicers, Little Sisters and corpses, or Remastered's models, where they fit the iPhone's textures: most of Remastered's were unwrapped anew and are left out; its hands and the Toasty splicer fit (Graphics → HD textures → PC character models). The copied folder can be deleted afterwards.\n\nBioShock Remastered works the same way: its ContentBaked/pc/Maps and BulkContent, and Build/Final/BakedScripts/pc (about 1.4 GB at 1024 pixels). With both, Remastered's textures are used, and the 2007 game's where Remastered repainted one.\n\nThe textures are kept at the Largest texture size set here (",
+   "RESTART",
+   "Input recording",
+   "Record from the next load",
+   " kept  ·  from the next load",
+   "Play from the next load",
+   "” from the next load",
+   "Copy your PC BioShock folder (Steam: steamapps/common/Bioshock) to this phone, or at least its Maps and BulkContent folders (in Content) and Builds/Release, then pick the folder they are in.\n\nThe app reads the PC textures that are sharper than the iPhone's and makes a pack of them (about 400 MB for the 2007 game, a minute or two). It also takes the PC's more detailed models: the 2007 game's splicers, Little Sisters and corpses, or Remastered's models, where they fit the iPhone's textures: most of Remastered's were unwrapped anew and are left out; its hands and the Toasty splicer fit (they come with that game's pack). The copied folder can be deleted afterwards.\n\nBioShock Remastered works the same way: its ContentBaked/pc/Maps and BulkContent, and Build/Final/BakedScripts/pc (about 1.4 GB at 1024 pixels). Each game makes its own pack: with both, pick one in Graphics → HD textures → HD pack (the two are never mixed).\n\nThe textures are kept at the Largest texture size set here (",
+   "Everything comes from your own Steam copy of BioShock: nothing is downloaded.\n\nON THIS PHONE (the easy way)\nCopy these folders from your PC to the phone, each inside its own parents as on the PC (simplest: the whole game folder), then Import from the PC game and pick the top folder.\n\nBioShock (2007), steamapps/common/Bioshock:\n  •  Content/Maps\n  •  Content/BulkContent\n  •  Builds/Release\nAbout 400 MB of textures, and about 30 MB of character models.\n\nBioShock Remastered, steamapps/common/BioShock Remastered:\n  •  ContentBaked/pc/Maps\n  •  ContentBaked/pc/BulkContent\n  •  Build/Final/BakedScripts/pc\nAbout 1.4 GB of textures at 1024 px, and about 75 MB of models (people, Big Daddies, hands, machines).\n\nEach game makes its own pack; with both, pick one in HD pack: the two are never mixed. The pack is made at the Largest texture size set here (",
+   "Still starting: on slower phones this can take a minute or more.\nKeep the game open in front while it starts.",
+   "Pick a dub made for BioShock Remastered (its .zip, or its streams_N_audio.fsb files), or Remastered's own speech in another language (the streams_N_audio.esp_fsb, .deu_fsb, .fra_fsb, .ita_fsb or .jpn_fsb files from ContentBaked/pc/Sounds_Windows; pick them all at once).\n\nEach voice line the iPhone game has is matched to the imported one and made into the game's own format (about 330 MB for the whole game). Lines that weren't imported stay in English. It takes a few minutes.",
+   "Tap the screen with three fingers at any time to open the port's menu.\n\nIt has the frame rate, the screen shape and resolution, the frame-rate meter, and \"Share log\" for when something goes wrong.\n\nWith a controller, the Back / View button opens it too; with a keyboard, F1. Controls & HUD → \"Open this menu with\" adds an on-screen button or other ways. While the game first loads, the ☰ button at the top right always opens it.",
+   "Home / Xbox / PS (some phones keep it for themselves)",
+   "Phone: ",
+   "Letters, digits, spaces and . _ - ( ) only."
+  ],
+  "quotes/parentheses differ": [
+   "Graphics, controls, the HUD layout, controller and keyboard bindings and the language go back to their defaults. Your saves, HD packs and imports (models, translation, voices) stay.\n\nThe settings you have now are kept in settings-before-reset.txt. The game restarts."
+  ],
+  "protected in classes2.dex: also used by non-launcher code (SDLActivity)": [
+   "Exit"
+  ]
+ },
+ "labels_after": [
+  "BioShock"
+ ],
+ "versionName": "0.9.76",
+ "versionCode": 976,
+ "versionCodeMajor": null,
+ "resource_strings_replaced": {
+  "manifest_labels": 1,
+  "resources_arsc": 1
+ },
+ "resource_xml_strings_replaced": {},
+ "output": "BioShock-Port-cloud-v0.9.76-64bit-PT-BR.apk",
+ "signer_sha256": "aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50",
+ "translations_applied": 800
+}

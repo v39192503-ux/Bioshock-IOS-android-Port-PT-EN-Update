@@ -1,0 +1,117 @@
+{
+  "source": "/home/runner/work/Bioshock-IOS-android-Port-PT-EN-Update/Bioshock-IOS-android-Port-PT-EN-Update/future-version/input/BioShock-Port-cloud-v0.9.76.apk",
+  "filename": "BioShock-Port-cloud-v0.9.76.apk",
+  "size": 4371644,
+  "sha256": "dda9725e5861444de9d3a5bd56a18c63fab5e14d9ecd81ed00c2e8fb94f58b2e",
+  "manifest": {
+    "labels": [
+      "BioShock Port (cloud)",
+      "BioShock Port (cloud)",
+      "BioShock Port (cloud)"
+    ],
+    "versionName": "0.9.76",
+    "minSdk": 29,
+    "targetSdk": 34,
+    "package": "com.bioshockport.cloud",
+    "extractNativeLibs": true,
+    "versionCode": 976,
+    "versionCodeMajor": null
+  },
+  "signer_sha256": "871e31d7777c3f287a28cbe4af4eb877ee2e62d222a0eb80f49402208a8e3f67",
+  "native_libraries": {
+    "lib/armeabi-v7a/libSDL2.so": {
+      "size": 909444,
+      "sha256": "dc2e8bbcb530b552f684f97869d233b92348f37e2ed46b4ecac36c26f00b1389"
+    },
+    "lib/armeabi-v7a/libc++_shared.so": {
+      "size": 1109732,
+      "sha256": "588ad8b26a2583ef540920a267397ec434dc29be6c0221fa849387c0b3a168bd"
+    },
+    "lib/armeabi-v7a/libmain.so": {
+      "size": 3711244,
+      "sha256": "931de4fa242e0b913718fd5a773372a35cebab24f5aa840c9581ca73eb6e08fd"
+    }
+  },
+  "dex": {
+    "classes.dex": {
+      "sha256": "78e565aaf4dd5d91938f15c2bc197a7d8426008c630bb9e2278f3431a115c472",
+      "strings": 36,
+      "classes": 6,
+      "methods": 7,
+      "types": 12,
+      "sections": [
+        "0x0",
+        "0x1",
+        "0x1000",
+        "0x1003",
+        "0x2",
+        "0x2000",
+        "0x2001",
+        "0x2002",
+        "0x2004",
+        "0x2005",
+        "0x2006",
+        "0x3",
+        "0x4",
+        "0x5",
+        "0x6"
+      ]
+    },
+    "classes2.dex": {
+      "sha256": "91c805f4e18b5600f42fdc91ce8793039d5f8928c0d414f9bf02e94d71659a26",
+      "strings": 1471,
+      "classes": 51,
+      "methods": 859,
+      "types": 215,
+      "sections": [
+        "0x0",
+        "0x1",
+        "0x1000",
+        "0x1001",
+        "0x1003",
+        "0x2",
+        "0x2000",
+        "0x2001",
+        "0x2002",
+        "0x2003",
+        "0x2004",
+        "0x2005",
+        "0x2006",
+        "0x3",
+        "0x4",
+        "0x5",
+        "0x6"
+      ]
+    },
+    "classes3.dex": {
+      "sha256": "ac6a6cf83aec818a5799a1b3773a7d15d00751c132e59cb4043f844c5e88375c",
+      "strings": 4443,
+      "classes": 424,
+      "methods": 2440,
+      "types": 661,
+      "sections": [
+        "0x0",
+        "0x1",
+        "0x1000",
+        "0x1001",
+        "0x1003",
+        "0x2",
+        "0x2000",
+        "0x2001",
+        "0x2002",
+        "0x2003",
+        "0x2004",
+        "0x2005",
+        "0x2006",
+        "0x3",
+        "0x4",
+        "0x5",
+        "0x6"
+      ]
+    }
+  },
+  "translation_keys_loaded": 934,
+  "untranslated_candidates": 58,
+  "resource_xml_skipped": [],
+  "resource_table_scan_error": null
+}

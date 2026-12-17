@@ -2,13 +2,13 @@
 
 **Unofficial fork/update:** this project adds Brazilian Portuguese (PT-BR) localization to the port's launcher/UI. The original port and underlying work belong to **FrenchFritheFish**.
 
-## Latest published APK release - v0.8.7-ptbr
+## Latest published APK release - v0.9.76-ptbr-ver40
 
-Download the latest signed PT-BR APKs from the [v0.8.7-ptbr GitHub Release](../../releases/tag/v0.8.7-ptbr):
+Download the latest signed PT-BR APKs from the [v0.9.76-ptbr-ver40 GitHub Release](../../releases/tag/v0.9.76-ptbr-ver40):
 - **ARM64 (64-bit), Android 10+** - BioShock Port v0.8.7 PT-BR
 - **ARM32 (32-bit), Android 10+** - BioShock Port v0.8.7 PT-BR
 
-The v0.8.7 update applies 602 translations from the maintained PT-BR set, adds newly reviewed launcher strings, preserves native libraries, and passes GitHub Actions signature and integrity checks. Physical-device testing remains separate. The release includes APK audit inventories, untranslated-string reports, and the complete public patcher source archive.
+The v0.9.76 update includes the ARM32 and ARM64 PT-BR APKs, verified signing identity, preserved native libraries, and GitHub Actions integrity checks. Physical-device testing remains separate. To keep the Release download area clean, technical reports, inventories, untranslated-string audits, the version changelog, signature report, and public patcher snapshot are archived in [release-artifacts/v0.9.76/](release-artifacts/v0.9.76/).
 
 ## Installation tutorial
 
