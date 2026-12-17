@@ -169,3 +169,11 @@ python tools/check_translation_coverage.py audit-final/*.untranslated.json
 O fluxo padrão é gratuito e não usa API externa. Quando houver strings seguras novas, o GitHub Actions gera um artefato com um JSON-modelo vazio e interrompe a publicação. Traduza/revise os valores, mantenha as chaves originais, copie o JSON preenchido para data/, registre o caminho em data/config.json -> translation_files, faça commit e execute novamente o workflow usando uma nova tag de saída. Entradas protegidas/risky permanecem intactas. O patcher aplica glossários nos DEX, resources.arsc e XMLs binários compatíveis em res/. Se a estrutura mudar, o processo para e exige adaptação/testes antes de publicar.
 
 Não é necessário configurar BIOSHOCK_TRANSLATION_API_KEY, cartão ou serviço pago. Nunca coloque a chave privada de assinatura no repositório, no APK ou no source ZIP.
+
+## Documentação obrigatória por versão e identidade de assinatura
+
+Em toda atualização, sem exceção, atualizar `APK_ASSINATURA_E_HISTORICO_PT-BR.md` e anexar à Release `ASSINATURA-vX.Y.Z-PT-BR.md`. Registrar os nomes exatos dos APKs originais e finais, SHA-256 de cada arquivo, package, versionName, versionCode, ABI, fingerprint SHA-256 do certificado, resultado de assinatura v2, self-tests, preservação byte a byte das bibliotecas nativas e situação do teste em aparelho. Não registrar nem publicar chave privada, senha ou valor de secrets.
+
+O fingerprint único e obrigatório em ARM32 e ARM64 e em todas as versões compatíveis é `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50`. A chave privada original é recuperada exclusivamente pelo secret GitHub Actions `BIOSHOCK_SIGNING_KEY_B64`. O certificado público serve apenas para verificar, não para assinar. Nunca criar outra chave para uma atualização normal. Se a assinatura dos dois APKs não corresponder exatamente ao fingerprint, interromper a publicação.
+
+A mesma assinatura é necessária para atualização sobre instalações existentes, mas não basta por si só: package e regras de versionCode também precisam permitir a atualização. Não re-assinar APKs upstream diretamente nem misturar variantes ARM32/ARM64 de versões diferentes.

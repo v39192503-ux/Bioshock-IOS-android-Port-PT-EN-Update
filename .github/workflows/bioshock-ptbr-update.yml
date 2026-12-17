@@ -182,6 +182,14 @@ jobs:
               xml=d.get("resource_xml_strings_replaced",{})
               resource_summary.append(f"- {p.name}: resources.arsc={res.get('resources_arsc',0)}; res XML={sum(xml.values())}")
           hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in renamed}
+          input_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/"input").glob("*.apk")}
+          cert_path=Path("patch-kit/bioshock_patcher_project/signing/signing_cert.pem")
+          from cryptography import x509
+          from cryptography.hazmat.primitives import hashes as crypto_hashes
+          cert=x509.load_pem_x509_certificate(cert_path.read_bytes())
+          signer=cert.fingerprint(crypto_hashes.SHA256()).hex()
+          expected="aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50"
+          if signer != expected: raise SystemExit("Signer fingerprint differs from the stable project identity")
           safe_keys=set(); protected_keys=set()
           for p in (root/"audit-final").glob("*.untranslated.json"):
               d=json.loads(p.read_text(encoding="utf-8"))
@@ -196,7 +204,7 @@ jobs:
           ### Novidades
           - Patcher adaptável à versão detectada nos APKs originais; sem hash de versão fixado no workflow.
           - Tradução aplicada aos textos reconhecidos no DEX, resources.arsc e XMLs binários de res.
-          - Traduções novas geradas em glossário versionado quando o segredo de tradução está configurado.
+          - Glossário versionado atualizado com traduções PT-BR revisadas; textos protegidos permaneceram intactos.
           - XMLs de recursos não suportados: {skipped_xml}.
 
           ### APKs
@@ -232,6 +240,45 @@ jobs:
               lines.insert(insert,section+"\n---\n\n")
               changelog.write_text("".join(lines),encoding="utf-8")
           (root/"release"/"release-notes.md").write_text(section,encoding="utf-8")
+          signature_doc=f"""# Registro de APKs e assinatura — BioShock Port v{version} PT-BR
+
+          ## Identidade de assinatura
+          - Certificado SHA-256: `{signer}`
+          - Fingerprint esperado e obrigatório em todas as variantes: `{expected}`
+          - GitHub Actions secret usado para recuperar a chave privada: `BIOSHOCK_SIGNING_KEY_B64` (o valor nunca é publicado).
+          - ARM32 e ARM64 foram verificados contra o mesmo certificado público.
+          - Assinatura v2 validada pelo patcher; não foi gerada chave nova.
+
+          ## APKs originais recebidos
+          {chr(10).join("- "+k+" — SHA-256: "+v for k,v in input_hashes.items())}
+
+          ## APKs PT-BR publicados
+          {chr(10).join("- "+k+" — SHA-256: "+v for k,v in hashes.items())}
+
+          ## Garantias e limites
+          - Package, versionName, versionCode e ABI foram auditados.
+          - Bibliotecas nativas preservadas byte a byte.
+          - A mesma identidade de assinatura permite atualização sobre instalações compatíveis assinadas com este certificado.
+          - Não garante compatibilidade entre APKs de package/versionCode diferentes nem entre instalações assinadas por outra chave.
+          - Teste de instalação em aparelho: não realizado nesta execução.
+          - Chave privada, senha e conteúdo do secret não são incluídos neste documento, no Git ou na Release.
+
+          ## Procedimento para próxima atualização
+          1. Usar exatamente o par ARM32 + ARM64 da mesma versão upstream.
+          2. Manter `BIOSHOCK_SIGNING_KEY_B64` no GitHub Actions.
+          3. Conferir o fingerprint acima nos dois APKs finais.
+          4. Nunca gerar nova chave nem publicar APK se a validação falhar.
+          5. Acrescentar nova seção neste histórico e anexar este relatório à Release.
+          """
+          sigfile=root/"release"/f"ASSINATURA-v{version}-PT-BR.md"
+          sigfile.write_text(signature_doc,encoding="utf-8")
+          history=Path("APK_ASSINATURA_E_HISTORICO_PT-BR.md")
+          prior=history.read_text(encoding="utf-8") if history.exists() else "# Histórico de APKs e identidade de assinatura — BioShock PT-BR | By VER40\n\n"
+          if f"# Registro de APKs e assinatura — BioShock Port v{version} PT-BR" not in prior:
+              lines=prior.splitlines(True); insert=1
+              while insert<len(lines) and lines[insert].strip()=="": insert+=1
+              lines.insert(insert,signature_doc+"\n---\n\n")
+              history.write_text("".join(lines),encoding="utf-8")
           PY
 
       - name: Restore public signing configuration and commit new glossary
@@ -246,7 +293,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add patch-kit/bioshock_patcher_project/data/ CHANGELOG_PT-BR.md
+          git add patch-kit/bioshock_patcher_project/data/ CHANGELOG_PT-BR.md APK_ASSINATURA_E_HISTORICO_PT-BR.md
           if ! git diff --cached --quiet; then
             git commit -m "i18n: update BioShock launcher PT-BR glossary v${{ steps.audit.outputs.version }}"
             git push
@@ -259,7 +306,7 @@ jobs:
           cp future-version/audit-final/*.json future-version/release/
           cp future-version/output/reports/*.json future-version/release/
           zip -qr future-version/release/BioShock-PTBR-patcher-source-v${{ steps.audit.outputs.version }}.zip \
-            patch-kit/bioshock_patcher_project AI_UPDATE_GUIDE_PT-BR.md CHANGELOG_PT-BR.md \
+            patch-kit/bioshock_patcher_project AI_UPDATE_GUIDE_PT-BR.md CHANGELOG_PT-BR.md APK_ASSINATURA_E_HISTORICO_PT-BR.md \
             -x '*/ci-key.pem' '*/signing_key.pem'
 
       - name: Refuse duplicate tag and publish release
@@ -273,6 +320,7 @@ jobs:
           fi
           gh release create "$OUTPUT_TAG" future-version/output/*-PT-BR-VER40.apk \
             future-version/release/*.json future-version/release/CHANGELOG-v"$VERSION"-PT-BR.md \
+            future-version/release/ASSINATURA-v"$VERSION"-PT-BR.md \
             future-version/release/BioShock-PTBR-patcher-source-v"$VERSION".zip \
             --repo "$REPOSITORY" \
             --title "BioShock Port cloud v$VERSION — Launcher PT-BR | By VER40" \

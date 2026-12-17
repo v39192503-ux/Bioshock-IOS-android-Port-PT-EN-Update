@@ -135,3 +135,11 @@ Usar relatórios e assets reais dessa Release como referência. Não copiar cont
 - [ ] Teste em aparelho declarado com honestidade.
 
 **Nenhuma atualização está completa enquanto ARM32 e ARM64 não estiverem traduzidos, verificados e publicados juntos.**
+
+## Documentação obrigatória por versão e identidade de assinatura
+
+Em toda atualização, sem exceção, atualizar `APK_ASSINATURA_E_HISTORICO_PT-BR.md` e anexar à Release `ASSINATURA-vX.Y.Z-PT-BR.md`. Registrar os nomes exatos dos APKs originais e finais, SHA-256 de cada arquivo, package, versionName, versionCode, ABI, fingerprint SHA-256 do certificado, resultado de assinatura v2, self-tests, preservação byte a byte das bibliotecas nativas e situação do teste em aparelho. Não registrar nem publicar chave privada, senha ou valor de secrets.
+
+O fingerprint único e obrigatório em ARM32 e ARM64 e em todas as versões compatíveis é `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50`. A chave privada original é recuperada exclusivamente pelo secret GitHub Actions `BIOSHOCK_SIGNING_KEY_B64`. O certificado público serve apenas para verificar, não para assinar. Nunca criar outra chave para uma atualização normal. Se a assinatura dos dois APKs não corresponder exatamente ao fingerprint, interromper a publicação.
+
+A mesma assinatura é necessária para atualização sobre instalações existentes, mas não basta por si só: package e regras de versionCode também precisam permitir a atualização. Não re-assinar APKs upstream diretamente nem misturar variantes ARM32/ARM64 de versões diferentes.
