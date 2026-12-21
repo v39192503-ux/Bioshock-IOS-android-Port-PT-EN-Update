@@ -1,0 +1,7 @@
+{
+  "In some places Remastered's props break into spikes, see-through faces and big slowdowns. The game joins many props into one draw, and Remastered's more detailed ones overflow it; some models also lose triangles when they're imported.\n\nUntil that's fixed the game uses the iPhone's props. Your import and your choice are kept, so they'll come back on their own once a fixed version is out.": "Em alguns locais, os objetos do Remastered aparecem como espinhos, com partes transparentes e grandes quedas de desempenho. O jogo reúne vários objetos em uma única chamada de desenho, e os modelos mais detalhados do Remastered excedem esse limite; alguns modelos também perdem triângulos durante a importação.\n\nAté que isso seja corrigido, o jogo usa os objetos da versão para iPhone. Sua importação e sua escolha são mantidas e voltarão a ser usadas automaticamente quando uma versão corrigida estiver disponível.",
+  "Remastered's are off for now: tap for why": "Os recursos do Remastered estão desativados por enquanto: toque para saber o motivo",
+  "Remastered's props: off for now": "Objetos do Remastered: desativados por enquanto",
+  "bar backgrounds: ": "fundos das barras: ",
+  "iPhone (off for now)": "iPhone (indisponível no momento)"
+}
