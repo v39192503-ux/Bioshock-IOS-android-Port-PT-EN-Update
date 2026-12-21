@@ -181,3 +181,24 @@ A mesma assinatura é necessária para atualização sobre instalações existen
 ## Linha histórica de certificados — não misturar
 
 A auditoria retroativa das Releases confirmou a identidade atual `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50` em 26 APKs PT-BR de v0.7.97 a v0.9.76. Sete assets legados de v0.7.14/v0.7.15 usam o certificado anterior `9e92788a6fc7391ab83dcb09d9ec36a7e2045c19c7127d135b6914de5b458f9b`. Esses APKs antigos devem permanecer intactos: reassiná-los com o certificado atual impediria atualização por cima para quem tem a versão legada instalada. Todas as novas atualizações devem usar a identidade atual, em ambos os APKs. A igualdade do certificado não substitui a verificação de package e versionCode.
+
+
+## Organização de arquivos por versão — obrigatória em toda atualização
+
+A organização do repositório é parte da entrega. Reutilize exatamente o padrão de `release-artifacts/v0.9.76/` e `release-artifacts/v0.9.81/`; não crie uma nova convenção em cada versão.
+
+Para cada versão detectada, crie `release-artifacts/vX.Y.Z/` com:
+- `README.md` como índice e manifesto.
+- `CHANGELOG-vX.Y.Z-PT-BR.md`.
+- `ASSINATURA-vX.Y.Z-PT-BR.md`.
+- `SHA256SUMS.txt` com os hashes dos dois APKs publicados.
+- `reports/original-audit/` com inventários e candidatos dos APKs originais.
+- `reports/final-audit/` com inventários e arquivos de cobertura da auditoria final.
+- `reports/patcher/` com os relatórios JSON ARM32 e ARM64.
+- `source/` com o snapshot público ZIP do patcher e documentação.
+
+Os APKs não devem ser commitados em `release-artifacts/`; devem ficar nos assets da Release e no destino local solicitado. Não incluir APKs upstream, arquivos do jogo, segredos nem chave privada no Git ou no ZIP público.
+
+A Release deve ficar enxuta e ter exatamente três assets: APK ARM32, APK ARM64 e `BioShock-PTBR-support-vX.Y.Z.zip`. Esse ZIP reúne changelog, relatório de assinatura, hashes, relatórios e source ZIP. Não anexar dezenas de JSONs individualmente.
+
+O workflow deve montar a pasta da versão, criar README e ZIP de suporte, fazer commit no branch principal sem modificar pastas históricas e só então publicar. No fim, verificar que a Release tem exatamente os três assets esperados e que os relatórios continuam acessíveis no repositório. A pasta temporária `future-version/` não deve ser commitada.

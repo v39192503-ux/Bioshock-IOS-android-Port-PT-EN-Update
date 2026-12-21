@@ -16,3 +16,6 @@ patched-apks/
 **/localized-unsigned.apk
 __pycache__/
 *.py[cod]
+
+# Temporary update workspace (never commit upstream or processed APKs)
+future-version/

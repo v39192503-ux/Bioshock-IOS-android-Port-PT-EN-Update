@@ -147,3 +147,64 @@ A mesma assinatura é necessária para atualização sobre instalações existen
 ## Linha histórica de certificados — não misturar
 
 A auditoria retroativa das Releases confirmou a identidade atual `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50` em 26 APKs PT-BR de v0.7.97 a v0.9.76. Sete assets legados de v0.7.14/v0.7.15 usam o certificado anterior `9e92788a6fc7391ab83dcb09d9ec36a7e2045c19c7127d135b6914de5b458f9b`. Esses APKs antigos devem permanecer intactos: reassiná-los com o certificado atual impediria atualização por cima para quem tem a versão legada instalada. Todas as novas atualizações devem usar a identidade atual, em ambos os APKs. A igualdade do certificado não substitui a verificação de package e versionCode.
+
+
+## Organização obrigatória do repositório e das Releases (regra permanente)
+
+Em toda atualização futura, manter a mesma estrutura por versão usada em `release-artifacts/v0.9.76/` e `release-artifacts/v0.9.81/`. Não espalhar JSONs, relatórios, arquivos de assinatura ou snapshots de source na raiz nem como dezenas de assets individuais da Release.
+
+### Estrutura fixa no Git
+
+```text
+release-artifacts/
+  vX.Y.Z/
+    README.md
+    CHANGELOG-vX.Y.Z-PT-BR.md
+    ASSINATURA-vX.Y.Z-PT-BR.md
+    SHA256SUMS.txt
+    reports/
+      original-audit/
+      final-audit/
+      patcher/
+    source/
+      BioShock-PTBR-patcher-source-vX.Y.Z.zip
+```
+
+- `original-audit/`: inventários e arquivos untranslated dos APKs originais.
+- `final-audit/`: inventários e cobertura depois de atualizar o glossário.
+- `patcher/`: relatórios JSON de cada APK final.
+- `source/`: ZIP público do patcher e da documentação usados na versão.
+- README da pasta: índice, descrição dos arquivos, nomes dos APKs, link da Release e declaração de teste em aparelho.
+- SHA256SUMS.txt: hashes exatos dos dois APKs publicados.
+- Não versionar os APKs nessa pasta; eles ficam como assets da GitHub Release e em armazenamento local do usuário. Não incluir APK original, dados do jogo, chave privada, PEM privado, token ou secret.
+
+### Padrão fixo da GitHub Release
+
+A Release pública deve conter somente três assets:
+1. APK PT-BR ARM32.
+2. APK PT-BR ARM64.
+3. Um único ZIP de suporte, chamado `BioShock-PTBR-support-vX.Y.Z.zip`, contendo changelog, relatório de assinatura, hashes, relatórios e snapshot do source.
+
+O changelog completo pode ficar também no texto da Release. Não anexar inventários, untranslated JSONs, relatórios JSON, assinatura e source ZIP como assets separados. Isso evita uma lista extensa e mantém os downloads principais evidentes.
+
+### Fluxo automático obrigatório
+
+1. Criar `release-artifacts/vX.Y.Z/` durante o workflow.
+2. Copiar os inventários da auditoria original para `reports/original-audit/`.
+3. Copiar os inventários e resultados da auditoria final para `reports/final-audit/`.
+4. Copiar os relatórios de aplicação para `reports/patcher/`.
+5. Copiar changelog, assinatura, hashes e source ZIP para a pasta da versão.
+6. Gerar README da pasta e ZIP único de suporte.
+7. Fazer commit da pasta `release-artifacts/vX.Y.Z/` no branch principal, preservando todas as pastas e versões antigas.
+8. Publicar apenas os dois APKs e o ZIP único de suporte na Release.
+9. Verificar via API/CLI que existem exatamente esses três assets, com tamanho e digest válidos.
+10. Nunca apagar nem sobrescrever os arquivos históricos de versões anteriores.
+
+### Limpeza e segurança
+
+- A pasta temporária `future-version/` é de trabalho do workflow e não deve ser commitada.
+- Não mover arquivos para a raiz só para facilitar a publicação.
+- Não apagar relatórios históricos ou releases anteriores.
+- Antes de remover um asset redundante de uma Release, confirmar que o mesmo conteúdo está salvo na pasta versionada do repositório ou dentro do ZIP de suporte.
+- Manter o source ZIP livre de `ci-key.pem`, `signing_key.pem`, arquivos de ambiente e segredos.
+- Se a criação do arquivo, commit, upload ou verificação falhar, interromper a publicação e registrar o erro; não declarar organização concluída.

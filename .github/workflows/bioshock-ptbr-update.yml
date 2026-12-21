@@ -308,29 +308,61 @@ jobs:
             git push
           fi
 
-      - name: Package public source and reports
+      - name: Organize versioned repository archive and support bundle
+        env:
+          VERSION: ${{ steps.audit.outputs.version }}
         run: |
+          set -euo pipefail
           mkdir -p future-version/release/source
-          cp future-version/audit/*.json future-version/release/
-          cp future-version/audit-final/*.json future-version/release/
-          cp future-version/output/reports/*.json future-version/release/
-          zip -qr future-version/release/BioShock-PTBR-patcher-source-v${{ steps.audit.outputs.version }}.zip \
+          zip -qr future-version/release/BioShock-PTBR-patcher-source-v"$VERSION".zip \
             patch-kit/bioshock_patcher_project AI_UPDATE_GUIDE_PT-BR.md CHANGELOG_PT-BR.md APK_ASSINATURA_E_HISTORICO_PT-BR.md \
-            -x '*/ci-key.pem' '*/signing_key.pem'
+            -x '*/ci-key.pem' '*/signing_key.pem' '*/__pycache__/*'
+          DEST="release-artifacts/v$VERSION"
+          mkdir -p "$DEST/reports/original-audit" "$DEST/reports/final-audit" "$DEST/reports/patcher" "$DEST/source"
+          cp future-version/audit/*.json "$DEST/reports/original-audit/"
+          cp future-version/audit-final/*.json "$DEST/reports/final-audit/"
+          cp future-version/output/reports/*.json "$DEST/reports/patcher/"
+          cp future-version/release/CHANGELOG-v"$VERSION"-PT-BR.md "$DEST/"
+          cp future-version/release/ASSINATURA-v"$VERSION"-PT-BR.md "$DEST/"
+          cp future-version/release/BioShock-PTBR-patcher-source-v"$VERSION".zip "$DEST/source/"
+          (cd future-version/output && sha256sum *-PT-BR-VER40.apk) > "$DEST/SHA256SUMS.txt"
+          cat > "$DEST/README.md" <<EOF
+          # BioShock Port v$VERSION — arquivo da versão
 
-      - name: Refuse duplicate tag and publish release
+          Esta pasta reúne a documentação técnica e os relatórios da versão $VERSION PT-BR.
+
+          - CHANGELOG-v$VERSION-PT-BR.md: notas da versão.
+          - ASSINATURA-v$VERSION-PT-BR.md: metadados e validação da assinatura.
+          - SHA256SUMS.txt: hashes dos APKs publicados.
+          - reports/original-audit/: inventários e candidatos dos APKs originais.
+          - reports/final-audit/: inventários e cobertura após tradução.
+          - reports/patcher/: relatórios JSON de ARM32 e ARM64.
+          - source/: snapshot público do patcher sem chave privada.
+
+          APKs publicados na Release: ARM32 e ARM64 PT-BR.
+          APKs binários não são duplicados no histórico Git. Arquivos de jogo, APKs upstream e chaves privadas nunca entram nesta pasta.
+          EOF
+          zip -qr future-version/release/BioShock-PTBR-support-v"$VERSION".zip "$DEST"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: archive BioShock release v$VERSION"
+            git push
+          fi
+
+      - name: Refuse duplicate tag and publish clean release
         env:
           OUTPUT_TAG: ${{ inputs.output_release_tag }}
           VERSION: ${{ steps.audit.outputs.version }}
         run: |
+          set -euo pipefail
           if gh release view "$OUTPUT_TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
             echo "::error::Release tag $OUTPUT_TAG already exists. Choose a new tag."
             exit 1
           fi
           gh release create "$OUTPUT_TAG" future-version/output/*-PT-BR-VER40.apk \
-            future-version/release/*.json future-version/release/CHANGELOG-v"$VERSION"-PT-BR.md \
-            future-version/release/ASSINATURA-v"$VERSION"-PT-BR.md \
-            future-version/release/BioShock-PTBR-patcher-source-v"$VERSION".zip \
+            future-version/release/BioShock-PTBR-support-v"$VERSION".zip \
             --repo "$REPOSITORY" \
             --title "BioShock Port cloud v$VERSION — Launcher PT-BR | By VER40" \
             --notes-file future-version/release/release-notes.md
