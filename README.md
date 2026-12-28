@@ -2,13 +2,15 @@
 
 Fork não oficial de localização PT-BR do launcher/interface do BioShock Port. O port original e seu trabalho-base pertencem a FrenchFritheFish.
 
-## Última versão PT-BR publicada: v0.9.81
+## Última versão PT-BR publicada: v0.9.100
 
-- [Baixar APK ARM64 (64 bits)](https://github.com/v39192503-ux/Bioshock-IOS-android-Port-PT-EN-Update/releases/download/v0.9.81-ptbr-ver40/BioShock-Port-cloud-v0.9.81-64bit-PT-BR-VER40.apk)
-- [Baixar APK ARM32 (32 bits)](https://github.com/v39192503-ux/Bioshock-IOS-android-Port-PT-EN-Update/releases/download/v0.9.81-ptbr-ver40/BioShock-Port-cloud-v0.9.81-32bit-PT-BR-VER40.apk)
-- [Abrir Release v0.9.81-ptbr-ver40](https://github.com/v39192503-ux/Bioshock-IOS-android-Port-PT-EN-Update/releases/tag/v0.9.81-ptbr-ver40)
+- [Baixar APK ARM64 (64 bits)](https://github.com/v39192503-ux/Bioshock-IOS-android-Port-PT-EN-Update/releases/download/v0.9.100-ptbr/BioShock-Port-cloud-v0.9.100-64bit-PT-BR-VER40.apk)
+- [Baixar APK ARM32 (32 bits)](https://github.com/v39192503-ux/Bioshock-IOS-android-Port-PT-EN-Update/releases/download/v0.9.100-ptbr/BioShock-Port-cloud-v0.9.100-32bit-PT-BR-VER40.apk)
+- [Abrir Release v0.9.100-ptbr](https://github.com/v39192503-ux/Bioshock-IOS-android-Port-PT-EN-Update/releases/tag/v0.9.100-ptbr)
 
-A Release mantém apenas os dois APKs e um ZIP de suporte. Relatórios, hashes, changelog, assinatura e source da versão estão organizados em [release-artifacts/v0.9.81/](release-artifacts/v0.9.81/).
+A Release mantém apenas os dois APKs e um ZIP de suporte. Relatórios, hashes, changelog, assinatura e source da versão estão organizados em [release-artifacts/v0.9.100/](release-artifacts/v0.9.100/).
+
+**Compatibilidade:** o upstream v0.9.100 mudou o package Android de `com.bioshockport.cloud` para `com.bioshockport.app`. Portanto, esta versão é instalada como um aplicativo separado e não atualiza por cima das versões anteriores com o package antigo.
 
 ## Organização do repositório
 

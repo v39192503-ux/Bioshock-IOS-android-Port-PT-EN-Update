@@ -12,3 +12,7 @@ Esta pasta reúne a documentação técnica e os relatórios da versão 0.9.100 
 
 APKs publicados na Release: ARM32 e ARM64 PT-BR.
 APKs binários não são duplicados no histórico Git. Arquivos de jogo, APKs upstream e chaves privadas nunca entram nesta pasta.
+
+## Compatibilidade
+
+Package Android upstream: `com.bioshockport.app` (mudança em relação a `com.bioshockport.cloud` usado na v0.9.93). Instalação separada; não atualiza por cima da instalação anterior.

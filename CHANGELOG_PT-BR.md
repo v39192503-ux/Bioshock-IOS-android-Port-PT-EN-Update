@@ -8,6 +8,10 @@
 - Glossário versionado atualizado com traduções PT-BR revisadas; textos protegidos permaneceram intactos.
 - XMLs de recursos não suportados: 0.
 
+### Compatibilidade do aplicativo
+- O package Android upstream mudou de `com.bioshockport.cloud` (v0.9.93) para `com.bioshockport.app` (v0.9.100).
+- Esta versão não atualiza por cima da instalação anterior; instale-a separadamente. O package do manifesto foi preservado, sem alteração forçada.
+
 ### APKs
 - BioShock-Port-cloud-v0.9.100-32bit-PT-BR-VER40.apk
 - BioShock-Port-cloud-v0.9.100-64bit-PT-BR-VER40.apk
