@@ -1,0 +1,11 @@
+{
+  " The game is open: it reads its list of saves when it starts, so close it and start it again.": " O jogo está aberto: ele lê a lista de saves ao iniciar; feche-o e abra-o novamente.",
+  " imported.": " importado.",
+  "?\n\nA save of the same name is replaced. The saves already here are backed up first.": "?\n\nUm save com o mesmo nome será substituído. Primeiro, os saves que já estão aqui serão copiados para backup.",
+  "Add the saves in ": "Adicione os saves em ",
+  "Everything — shine, characters' shadows, and fog in the levels that have it; slower where there are any": "Tudo — brilho, sombras dos personagens e neblina nos níveis que possuem esses efeitos; pode haver queda de desempenho onde estiverem presentes.",
+  "Import": "Importar",
+  "No saves were found there (a zip made with Share all saves is right).": "Nenhum save foi encontrado nesse local (o formato correto é um ZIP criado com “Compartilhar todos os saves”).",
+  "Shine — wet and polished surfaces catch the light, as on the PC": "Brilho — superfícies molhadas e polidas refletem a luz, como no PC",
+  "that file": "esse arquivo"
+}

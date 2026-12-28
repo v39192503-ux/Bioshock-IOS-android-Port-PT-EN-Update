@@ -208,3 +208,7 @@ O changelog completo pode ficar também no texto da Release. Não anexar invent�
 - Antes de remover um asset redundante de uma Release, confirmar que o mesmo conteúdo está salvo na pasta versionada do repositório ou dentro do ZIP de suporte.
 - Manter o source ZIP livre de `ci-key.pem`, `signing_key.pem`, arquivos de ambiente e segredos.
 - Se a criação do arquivo, commit, upload ou verificação falhar, interromper a publicação e registrar o erro; não declarar organização concluída.
+
+## Mudança de package upstream — v0.9.100
+
+A auditoria do par upstream v0.9.100 identificou `com.bioshockport.app`, enquanto a Release PT-BR v0.9.93 usa `com.bioshockport.cloud`. A partir dessa versão, o validador exige que ARM32 e ARM64 tenham o mesmo package, mas não fixa o identificador histórico. Esta mudança de package é incompatível com atualização por cima da instalação anterior: o APK v0.9.100 será instalado como aplicativo separado e não substituirá a instalação `com.bioshockport.cloud`. Não alterar o package no manifesto para tentar forçar migração. Registrar a diferença em changelog e documentação da Release.

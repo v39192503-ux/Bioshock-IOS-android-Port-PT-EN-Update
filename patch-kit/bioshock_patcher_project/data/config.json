@@ -11,7 +11,8 @@
     "data/translations_ptbr_v0_9_75.json",
     "data/translations_ptbr_v0_9_76.json",
     "data/translations_ptbr_v0_9_81.json",
-    "data/translations_ptbr_v0_9_93.json"
+    "data/translations_ptbr_v0_9_93.json",
+    "data/translations_ptbr_v0_9_100.json"
   ],
   "label_replacements": {
     "BioShock Port (cloud)": "BioShock",
