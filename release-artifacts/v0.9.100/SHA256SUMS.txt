@@ -1,0 +1,2 @@
+70aa5f3b4e46bc4d6f6836efd8bbe694efd43185c43054f364571ec4e5692584  BioShock-Port-cloud-v0.9.100-32bit-PT-BR-VER40.apk
+bbe8bc7c0f7869364cc1398c83ca8b4a77b664fa52ab818783ee80d7bd0bed4b  BioShock-Port-cloud-v0.9.100-64bit-PT-BR-VER40.apk

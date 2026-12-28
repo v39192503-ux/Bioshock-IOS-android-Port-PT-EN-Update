@@ -1,0 +1,503 @@
+{
+  "DONE ": {
+    "methods": [
+      "run"
+    ],
+    "risky": [
+      "String.startsWith @ BioShockActivity$7.run"
+    ]
+  },
+  "DONE 1": {
+    "methods": [
+      "run"
+    ],
+    "risky": [
+      "String.startsWith @ BioShockActivity$7.run"
+    ]
+  },
+  "Empty": {
+    "methods": [
+      "picture"
+    ],
+    "risky": [
+      "String.equalsIgnoreCase @ BioShockActivity$HudArt.picture"
+    ]
+  },
+  "Mouse Left": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Mouse Right": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Space": {
+    "methods": [
+      "<clinit>",
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Wheel Down": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Escape": {
+    "methods": [
+      "<clinit>",
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Mouse Middle": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Mouse 4": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Mouse 5": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Wheel Up": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "iPhone 5s": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "iPad Air": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "iPhone 5": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "iPad (4th generation)": {
+    "methods": [
+      "<clinit>"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "BioShock Remastered": {
+    "methods": [
+      "chooseHdPack",
+      "choosePack"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "BioShock Remastered's": {
+    "methods": [
+      "chooseKind"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Delete": {
+    "methods": [
+      "choosePack",
+      "deleteHdPack",
+      "deleteRecording",
+      "deleteReports",
+      "lambda$saveActions$100$com-bioshockport-BioShockActivity",
+      "lambda$saveActions$99$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "God": {
+    "methods": [
+      "disableAllCheats",
+      "lambda$showCheatsMenu$57$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$58$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Walk": {
+    "methods": [
+      "disableAllCheats",
+      "lambda$showCheatsMenu$59$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$60$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$63$com-bioshockport-BioShockActivity",
+      "showCheatsMenu"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Fly": {
+    "methods": [
+      "disableAllCheats",
+      "lambda$showCheatsMenu$60$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$62$com-bioshockport-BioShockActivity",
+      "showCheatsMenu"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Slomo 1": {
+    "methods": [
+      "disableAllCheats",
+      "lambda$showCheatsMenu$69$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$71$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Freeze": {
+    "methods": [
+      "disableAllCheats",
+      "lambda$showCheatsMenu$73$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$74$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "port ai on": {
+    "methods": [
+      "disableAllCheats",
+      "lambda$showCheatsMenu$72$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Remastered": {
+    "methods": [
+      "gameName",
+      "kindStatus"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Insert": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "End": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Home": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Right Ctrl": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Left Ctrl": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Backspace": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Return": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Tab": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Right Shift": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Left Shift": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Right Alt": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Left Alt": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Right": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Left": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Down": {
+    "methods": [
+      "sdlKeyName"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Native": {
+    "methods": [
+      "showFoundCheats"
+    ],
+    "risky": [
+      "String.startsWith @ BioShockActivity.showFoundCheats"
+    ]
+  },
+  "60 fps": {
+    "methods": [
+      "showMoveButtons"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Deleted": {
+    "methods": [
+      "backupList",
+      "delete",
+      "deleted",
+      "lambda$deleteRecording$122$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "File.<init> @ Saves.delete",
+      "File.<init> @ Saves.deleted",
+      "String.equals @ Saves.backupList"
+    ]
+  },
+  "Ghost": {
+    "methods": [
+      "lambda$showCheatsMenu$59$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$61$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "Slomo 0.5": {
+    "methods": [
+      "lambda$showCheatsMenu$69$com-bioshockport-BioShockActivity",
+      "lambda$showCheatsMenu$70$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "port ai off": {
+    "methods": [
+      "lambda$showCheatsMenu$72$com-bioshockport-BioShockActivity"
+    ],
+    "risky": [
+      "never_translate list"
+    ]
+  },
+  "# save ": {
+    "methods": [
+      "armPlay",
+      "save",
+      "savedFrom"
+    ],
+    "risky": [
+      "String.startsWith @ InputRecorder.armPlay",
+      "String.startsWith @ InputRecorder.savedFrom"
+    ]
+  },
+  "# screen ": {
+    "methods": [
+      "armPlay"
+    ],
+    "risky": [
+      "String.startsWith @ InputRecorder.armPlay"
+    ]
+  },
+  "  recorded: ": {
+    "methods": [
+      "lastResult"
+    ],
+    "risky": [
+      "String.startsWith @ InputRecorder.lastResult"
+    ]
+  },
+  "  fps each": {
+    "methods": [
+      "lastResult"
+    ],
+    "risky": [
+      "String.startsWith @ InputRecorder.lastResult"
+    ]
+  },
+  "  the player:": {
+    "methods": [
+      "lastResult"
+    ],
+    "risky": [
+      "String.startsWith @ InputRecorder.lastResult"
+    ]
+  },
+  "fps average": {
+    "methods": [
+      "lastResult"
+    ],
+    "risky": [
+      "String.contains @ InputRecorder.lastResult"
+    ]
+  },
+  "  went another way": {
+    "methods": [
+      "lastResult"
+    ],
+    "risky": [
+      "String.startsWith @ InputRecorder.lastResult"
+    ]
+  },
+  "  followed the recording": {
+    "methods": [
+      "lastResult"
+    ],
+    "risky": [
+      "String.startsWith @ InputRecorder.lastResult"
+    ]
+  },
+  "Payload": {
+    "methods": [
+      "check",
+      "hasGame",
+      "unzipApp"
+    ],
+    "risky": [
+      "File.<init> @ LauncherActivity.check",
+      "File.<init> @ LauncherActivity.unzipApp",
+      "String.equalsIgnoreCase @ LauncherActivity.hasGame"
+    ]
+  },
+  "Payload.unpacking": {
+    "methods": [
+      "unzipApp"
+    ],
+    "risky": [
+      "File.<init> @ LauncherActivity.unzipApp"
+    ]
+  },
+  " - automatic": {
+    "methods": [
+      "autoBackup"
+    ],
+    "risky": [
+      "String.endsWith @ Saves.autoBackup"
+    ]
+  }
+}
