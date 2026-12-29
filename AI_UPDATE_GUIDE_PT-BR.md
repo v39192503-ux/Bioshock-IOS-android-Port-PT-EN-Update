@@ -212,3 +212,8 @@ O changelog completo pode ficar também no texto da Release. Não anexar invent�
 ## Mudança de package upstream — v0.9.100
 
 A auditoria do par upstream v0.9.100 identificou `com.bioshockport.app`, enquanto a Release PT-BR v0.9.93 usa `com.bioshockport.cloud`. A partir dessa versão, o validador exige que ARM32 e ARM64 tenham o mesmo package, mas não fixa o identificador histórico. Esta mudança de package é incompatível com atualização por cima da instalação anterior: o APK v0.9.100 será instalado como aplicativo separado e não substituirá a instalação `com.bioshockport.cloud`. Não alterar o package no manifesto para tentar forçar migração. Registrar a diferença em changelog e documentação da Release.
+
+
+### Compatibilidade com a instalação VER40 v0.9.93
+
+Para atualizar por cima da versão `BioShock Port cloud v0.9.93`, preserve o package `com.bioshockport.cloud` e a assinatura VER40. As upstreams v0.9.100+ usam `com.bioshockport.app`; o workflow converte de forma controlada o package/authority do APK para a identidade antiga antes de aplicar o patch. O versionCode da v0.9.102 é 1002, superior ao 993 instalado. Não crie uma chave nova nem altere o package para `com.bioshockport.app` nesta linha de release.

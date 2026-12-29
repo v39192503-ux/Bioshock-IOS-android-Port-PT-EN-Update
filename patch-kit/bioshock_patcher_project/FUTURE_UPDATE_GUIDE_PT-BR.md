@@ -202,3 +202,12 @@ Os APKs não devem ser commitados em `release-artifacts/`; devem ficar nos asset
 A Release deve ficar enxuta e ter exatamente três assets: APK ARM32, APK ARM64 e `BioShock-PTBR-support-vX.Y.Z.zip`. Esse ZIP reúne changelog, relatório de assinatura, hashes, relatórios e source ZIP. Não anexar dezenas de JSONs individualmente.
 
 O workflow deve montar a pasta da versão, criar README e ZIP de suporte, fazer commit no branch principal sem modificar pastas históricas e só então publicar. No fim, verificar que a Release tem exatamente os três assets esperados e que os relatórios continuam acessíveis no repositório. A pasta temporária `future-version/` não deve ser commitada.
+
+
+## Compatibilidade com instalações BioShock Port cloud v0.9.93
+
+A partir da upstream v0.9.100, o package mudou para `com.bioshockport.app`. Para atualizações da linha VER40 instalada como `com.bioshockport.cloud`, não basta assinar com o mesmo certificado: o package também precisa permanecer igual. O utilitário `tools/restore_legacy_package.py` restaura o package Android e a autoridade do provedor de logs para `com.bioshockport.cloud`, preserva o `versionName`/`versionCode` upstream e exige `versionCode` maior que 993. Também atualiza o nome de pacote gravado no cabeçalho de `resources.arsc`.
+
+O workflow executa essa transformação antes da auditoria, aplica o glossário PT-BR versionado e assina com `BIOSHOCK_SIGNING_KEY_B64`. Nunca assine com uma chave temporária. A instalação por cima só é compatível se o certificado final for exatamente `aba7a88ba1df24cbaa8e4730e073731f64a174d350e60ca6002b7a1177d91c50`.
+
+A tradução v0.9.102 está em `data/translations_ptbr_v0_9_102.json`. Candidatos novos ainda não incluídos no glossário devem ser revisados em contexto antes de traduzir; fragmentos concatenados, mensagens de diagnóstico e termos usados pelo código não devem ser traduzidos cegamente.

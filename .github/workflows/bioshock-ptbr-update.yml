@@ -62,6 +62,12 @@ jobs:
           test "${#APKS[@]}" -eq 2 || { echo "::error::Expected exactly two original APKs (ARM32 and ARM64)."; exit 1; }
           printf '%s\n' "${APKS[@]}"
 
+      - name: Restore legacy cloud package for in-place updates
+        run: |
+          python patch-kit/bioshock_patcher_project/tools/restore_legacy_package.py \
+            future-version/input/*.apk --outdir future-version/input-restored
+          cp future-version/input-restored/*.apk future-version/input/
+
       - name: Audit APKs and detect launcher version and ABI
         run: |
           python patch-kit/bioshock_patcher_project/tools/prepare_future_update.py future-version/input/*.apk --outdir future-version/audit

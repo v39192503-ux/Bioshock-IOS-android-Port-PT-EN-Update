@@ -12,11 +12,13 @@
     "data/translations_ptbr_v0_9_76.json",
     "data/translations_ptbr_v0_9_81.json",
     "data/translations_ptbr_v0_9_93.json",
-    "data/translations_ptbr_v0_9_100.json"
+    "data/translations_ptbr_v0_9_100.json",
+    "data/translations_ptbr_v0_9_102.json"
   ],
   "label_replacements": {
     "BioShock Port (cloud)": "BioShock",
-    "BioShock Port": "BioShock"
+    "BioShock Port": "BioShock",
+    "BioShock Port: import saves": "BioShock"
   },
   "never_translate": [
     "Off",
